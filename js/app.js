@@ -306,7 +306,7 @@
       bodyHtml += `
         <div class="section-block" style="text-align:center;padding:40px 20px;">
           <h3>Coming Soon</h3>
-          <p style="color:var(--text-secondary);">This chapter slot is ready and can be updated anytime from the <a href="admin/" style="color:var(--accent-blue);text-decoration:underline;">Admin Portal</a>.</p>
+          <p style="color:var(--text-secondary);">This chapter slot is coming soon. Please check back later.</p>
         </div>
       `;
     }
@@ -470,7 +470,6 @@
             <div class="hero-badge" style="margin-bottom:14px;">SCHEDULED MAINTENANCE</div>
             <h1 style="margin:0 0 12px;font-size:1.75rem;">Portal Under Maintenance</h1>
             <p style="margin:0 0 22px;color:var(--text-secondary);">${escapeHtml(site.maintenanceMessage || 'We are updating AI (417) resources. Please check back shortly.')}</p>
-            <a href="${prefix}admin/" class="btn-secondary">Admin Login →</a>
           </div>
         `;
       }
