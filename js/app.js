@@ -210,6 +210,9 @@
             const isSaved = bookmarkSet.has(it.id);
             const viewerUrl = `${prefix}viewer.html?id=${encodeURIComponent(it.id)}`;
             const dlUrl = it.file ? resolveAssetUrl(it.file) : '';
+            const openInNewTab = sec.id === 'practice-sets' && dlUrl;
+            const primaryHref = openInNewTab ? dlUrl : viewerUrl;
+            const primaryAttrs = openInNewTab ? ' target="_blank" rel="noopener"' : '';
             return `
               <article class="resource-card">
                 <div>
@@ -228,7 +231,7 @@
                 </div>
                 <div class="resource-actions">
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <a href="${viewerUrl}" class="btn-primary btn-sm">${isPub ? 'Open Resource →' : 'View Details'}</a>
+                    <a href="${primaryHref}"${primaryAttrs} class="btn-primary btn-sm">${isPub ? 'Open Resource →' : 'View Details'}</a>
                     ${dlUrl ? `<a href="${dlUrl}" download class="btn-secondary btn-sm" title="Download">⬇ PDF</a>` : ''}
                   </div>
                   <button type="button" class="btn-secondary btn-sm done-toggle" data-id="${escapeHtml(it.id)}" title="Mark Completed">
