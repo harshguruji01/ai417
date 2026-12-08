@@ -10,7 +10,9 @@
     "showAnnouncement": true,
     "announcement": "Annual Examination 2026-27 Resources Live: All 10 Practice Sets, Class Notes, NCERT Solutions, Blueprint & AI Project Files are now available directly on ai417.webguruji.online.",
     "footerText": "Official Class X Artificial Intelligence (417) Portal • Powered by HarshGuruJi",
-    "supportUrl": "https://donate.webguruji.online"
+    "supportUrl": "https://donate.webguruji.online",
+    "maintenanceMode": false,
+    "maintenanceMessage": "Portal is currently undergoing scheduled maintenance. Please check back shortly."
   },
   "sections": [
     {

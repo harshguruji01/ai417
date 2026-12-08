@@ -174,6 +174,19 @@
           <label class="field-label">Footer Text</label>
           <input id="ed-footer" class="field-input" value="${escapeHtml(s.footerText || '')}">
         </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label">Portal Mode (Live / Maintenance)</label>
+            <select id="ed-maint-mode" class="field-select">
+              <option value="false" ${s.maintenanceMode !== true ? 'selected' : ''}>Live (Publicly Accessible)</option>
+              <option value="true" ${s.maintenanceMode === true ? 'selected' : ''}>Maintenance Mode</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Maintenance Message</label>
+            <input id="ed-maint-msg" class="field-input" value="${escapeHtml(s.maintenanceMessage || '')}">
+          </div>
+        </div>
         <button id="btn-apply-site" type="button" class="btn-primary">Apply Site Changes & Publish Live</button>
       `;
 
@@ -186,6 +199,8 @@
         catalog.site.showAnnouncement = document.getElementById('ed-show-ann').value === 'true';
         catalog.site.announcement = document.getElementById('ed-ann').value.trim();
         catalog.site.footerText = document.getElementById('ed-footer').value.trim();
+        catalog.site.maintenanceMode = document.getElementById('ed-maint-mode').value === 'true';
+        catalog.site.maintenanceMessage = document.getElementById('ed-maint-msg').value.trim();
         publishCatalog();
       });
       return;

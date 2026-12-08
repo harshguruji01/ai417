@@ -277,13 +277,30 @@
             .join('')}
         </div>`;
     } else if (fileUrl) {
+      const driveMatch = fileUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+      const isExternalDrive = !!driveMatch;
+      const nativeFrameUrl = isExternalDrive
+        ? `https://drive.google.com/file/d/${driveMatch[1]}/preview`
+        : fileUrl;
+
       bodyHtml += `
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-          <a href="${fileUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">Open Fullscreen</a>
-          <a href="${fileUrl}" download class="btn-secondary btn-sm">⬇ Download PDF</a>
-          <button type="button" onclick="window.print()" class="btn-secondary btn-sm">🖨 Print</button>
+        <div class="pdf-toolbar">
+          <div class="pdf-controls">
+            <a href="${nativeFrameUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">Open Fullscreen</a>
+            <a href="${fileUrl}" download class="btn-secondary btn-sm">⬇ Download PDF</a>
+            <button type="button" onclick="window.print()" class="btn-secondary btn-sm">🖨 Print</button>
+            <button type="button" id="pdf-mode-toggle" class="btn-secondary btn-sm">Switch to Native View</button>
+          </div>
+          <div class="pdf-controls" id="pdf-zoom-controls">
+            <button type="button" id="pdf-zoom-out" class="btn-secondary btn-sm" title="Zoom Out">−</button>
+            <span id="pdf-page-info" class="sno-badge">Loading PDF...</span>
+            <button type="button" id="pdf-zoom-in" class="btn-secondary btn-sm" title="Zoom In">+</button>
+          </div>
         </div>
-        <iframe class="pdf-frame" src="${fileUrl}" title="${escapeHtml(it.title)}"></iframe>
+        <div id="pdf-canvas-scroll" class="pdf-canvas-scroll">
+          <div class="pdf-progress">Loading document preview...</div>
+        </div>
+        <iframe id="pdf-native-frame" class="pdf-frame" style="display:none;" src="about:blank" title="${escapeHtml(it.title)}"></iframe>
       `;
     } else if (!it.customHtml) {
       bodyHtml += `
@@ -308,11 +325,158 @@
       </div>
       ${bodyHtml}
     `;
+
+    if (fileUrl && !(Array.isArray(it.subFiles) && it.subFiles.length > 0)) {
+      initLivePdfViewer(fileUrl, it.title);
+    }
+  }
+
+  function initLivePdfViewer(fileUrl) {
+    const scrollBox = document.getElementById('pdf-canvas-scroll');
+    const nativeFrame = document.getElementById('pdf-native-frame');
+    const modeBtn = document.getElementById('pdf-mode-toggle');
+    const zoomControls = document.getElementById('pdf-zoom-controls');
+    const pageInfo = document.getElementById('pdf-page-info');
+    const zoomInBtn = document.getElementById('pdf-zoom-in');
+    const zoomOutBtn = document.getElementById('pdf-zoom-out');
+    if (!scrollBox || !nativeFrame) return;
+
+    const driveMatch = fileUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+    const fallbackSrc = driveMatch
+      ? `https://drive.google.com/file/d/${driveMatch[1]}/preview`
+      : /^https?:\/\//i.test(fileUrl) && !fileUrl.startsWith(window.location.origin)
+        ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fileUrl)}`
+        : fileUrl;
+
+    let usingNative = false;
+    function showNativeFallback() {
+      usingNative = true;
+      scrollBox.style.display = 'none';
+      if (zoomControls) zoomControls.style.display = 'none';
+      nativeFrame.style.display = 'block';
+      if (nativeFrame.src === 'about:blank' || !nativeFrame.src) {
+        nativeFrame.src = fallbackSrc;
+      }
+      if (modeBtn) modeBtn.textContent = 'Switch to Canvas View';
+    }
+
+    function showCanvasMode() {
+      usingNative = false;
+      nativeFrame.style.display = 'none';
+      scrollBox.style.display = 'flex';
+      if (zoomControls) zoomControls.style.display = 'flex';
+      if (modeBtn) modeBtn.textContent = 'Switch to Native View';
+    }
+
+    if (modeBtn) {
+      modeBtn.addEventListener('click', () => {
+        if (usingNative) showCanvasMode();
+        else showNativeFallback();
+      });
+    }
+
+    if (!window.pdfjsLib || driveMatch) {
+      showNativeFallback();
+      return;
+    }
+
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let pdfDoc = null;
+    let currentScale = window.innerWidth < 640 ? 1.0 : 1.25;
+    let renderToken = 0;
+
+    async function renderAllPages() {
+      if (!pdfDoc) return;
+      const token = ++renderToken;
+      scrollBox.innerHTML = '';
+      if (pageInfo) pageInfo.textContent = `${pdfDoc.numPages} Pages • ${Math.round(currentScale * 100)}%`;
+
+      const containerWidth = Math.max(280, scrollBox.clientWidth - 36);
+      for (let num = 1; num <= pdfDoc.numPages; num++) {
+        if (token !== renderToken) return;
+        const page = await pdfDoc.getPage(num);
+        const baseVp = page.getViewport({ scale: 1 });
+        const fitScale = (containerWidth / baseVp.width) * (currentScale / 1.25);
+        const viewport = page.getViewport({ scale: Math.max(0.6, Math.min(2.6, fitScale)) });
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const wrap = document.createElement('div');
+        wrap.className = 'pdf-page-wrap';
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        const badge = document.createElement('span');
+        badge.className = 'pdf-page-num';
+        badge.textContent = `${num} / ${pdfDoc.numPages}`;
+
+        wrap.appendChild(canvas);
+        wrap.appendChild(badge);
+        scrollBox.appendChild(wrap);
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+      }
+    }
+
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', () => {
+        currentScale = Math.min(2.4, +(currentScale + 0.2).toFixed(2));
+        renderAllPages();
+      });
+    }
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', () => {
+        currentScale = Math.max(0.6, +(currentScale - 0.2).toFixed(2));
+        renderAllPages();
+      });
+    }
+
+    const loadingTask = window.pdfjsLib.getDocument(fileUrl);
+    loadingTask.onProgress = (p) => {
+      if (p && p.total && pageInfo) {
+        const pct = Math.min(100, Math.round((p.loaded / p.total) * 100));
+        pageInfo.textContent = `Loading ${pct}%`;
+      }
+    };
+    loadingTask.promise
+      .then((doc) => {
+        pdfDoc = doc;
+        return renderAllPages();
+      })
+      .catch((err) => {
+        console.warn('PDF.js fallback to native frame:', err);
+        showNativeFallback();
+      });
   }
 
   function renderPortal(catalog) {
     currentCatalog = catalog;
     applySiteMeta(catalog);
+
+    const site = catalog.site || {};
+    if (site.maintenanceMode === true) {
+      const mainContainer = document.querySelector('main.container');
+      if (mainContainer) {
+        const prefix = getPrefix();
+        mainContainer.innerHTML = `
+          <div class="maintenance-card">
+            <div class="hero-badge" style="margin-bottom:14px;">SCHEDULED MAINTENANCE</div>
+            <h1 style="margin:0 0 12px;font-size:1.75rem;">Portal Under Maintenance</h1>
+            <p style="margin:0 0 22px;color:var(--text-secondary);">${escapeHtml(site.maintenanceMessage || 'We are updating AI (417) resources. Please check back shortly.')}</p>
+            <a href="${prefix}admin/" class="btn-secondary">Admin Login →</a>
+          </div>
+        `;
+      }
+      return;
+    }
+
     renderStats(catalog);
     renderFilterPills(catalog);
     renderSections(catalog);
