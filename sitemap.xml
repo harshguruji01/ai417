@@ -1,14 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ai417.webguruji.online/</loc><priority>1.0</priority></url>
-  <url><loc>https://ai417.webguruji.online/quiz.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ai417.webguruji.online/tools.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ai417.webguruji.online/viewer.html</loc><priority>0.8</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/mcqs.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/notes.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/ncert-solutions.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/blueprint.html</loc><priority>0.8</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/revision.html</loc><priority>0.8</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/project.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ai417.webguruji.online/pages/practice-sets.html</loc><priority>0.9</priority></url>
+  <!-- Main Pages -->
+  <url><loc>https://ai417.webguruji.online/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ai417.webguruji.online/quiz.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ai417.webguruji.online/tools.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ai417.webguruji.online/viewer.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+
+  <!-- Category Pages -->
+  <url><loc>https://ai417.webguruji.online/pages/mcqs.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ai417.webguruji.online/pages/notes.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ai417.webguruji.online/pages/ncert-solutions.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ai417.webguruji.online/pages/blueprint.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai417.webguruji.online/pages/revision.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ai417.webguruji.online/pages/project.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ai417.webguruji.online/pages/practice-sets.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+
+  <!-- PDF Documents -->
+  <url><loc>https://ai417.webguruji.online/docs/ACTIVITY-DATE.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/ADVANCE-CONCEPT.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/Advanced-Concept-of-Modelling-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/ADVANCED-CONCEPTS-OF-MODELLING-IN-AI-NCERT-SOLUTION.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/AI-PROJECT-1.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/BASIC-ICT-SKILLS-CLASS-10-NCERT-SOLUTIONS.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/BLUE-PRINT-PB-1-CLASS-X-2026-27.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/Class-10-Communication-Skills-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/CLASS-X-ICT-SKILLS-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/Class-X-Self-Management-Skills-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/Communication-Skills-Class-10-NCERT-SOLUTION.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/communication-skills-notes-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/COMPUTER-VISION.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/DEMO-PROJECT-FILE-FOR-CHECK--.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/Entrepreneurial-Skills-Complete-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/EVALUATING.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/EVALUATING-MODELS-NCERT-SOLUTION.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/Evaluating-Models-Notes-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/GREEN-SKILLS-II-NEW.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/ICT-SKILLS--II-COMPLETE.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/NLP-COMP.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-1-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-2-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-3-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-4-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-5-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-6-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-7-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-8-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-9-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PRACTICE-SET-10-X.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/PROJECTGROUP-OK.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/REVISITING-AI-PROJECT-CYCLE-NCERT-SOLUTION.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/revisiting-ai-project-cycle-notes-AI-417.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/RUBRICS.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/SELF-MANAGEMENT-SKILLS-CLASS-10-NCERT-SOLUTION.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ai417.webguruji.online/docs/SELF-MANAGEMENT-SKILLS-II.pdf</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 </urlset>
