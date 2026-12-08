@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-adsense-account" content="ca-pub-7706204118195419">
-  <title>Artificial Intelligence (417) Official Portal — CBSE Class X | HarshGuruJi</title>
-  <meta name="description" content="Official CBSE Class X Artificial Intelligence (417) portal on ai417.webguruji.online — Chapter-wise MCQs, Class Notes, NCERT Solutions, Blueprint, Revision, Project Files & 10 Practice Sets.">
+  <title>Artificial Intelligence (417) — Class X | HarshGuruJi</title>
+  <meta name="description" content="Official CBSE Class X Artificial Intelligence (417) portal on ai417.webguruji.online — Notes, MCQs, NCERT Solutions, Blueprint, Project Files & Practice Sets.">
   <link rel="canonical" href="https://ai417.webguruji.online/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,9 @@
 <body>
   <div class="bg-ambient"></div>
 
-  <div id="announcement-bar" class="announcement-bar">
+  <div id="announcement-bar" class="announcement-bar" style="display:none;">
     <span class="announcement-dot"></span>
-    <span id="announcement-text">Loading official AI (417) updates...</span>
+    <span id="announcement-text"></span>
   </div>
 
   <header class="navbar">
@@ -26,18 +26,13 @@
       <a href="./" class="brand">
         <div class="brand-logo">AI</div>
         <div>
-          AI 417 Official
+          AI 417
           <span class="brand-sub">ai417.webguruji.online</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="./" class="nav-link active">Home</a>
-        <a href="pages/mcqs.html" class="nav-link">MCQs</a>
         <a href="pages/notes.html" class="nav-link">Notes</a>
-        <a href="pages/ncert-solutions.html" class="nav-link">NCERT</a>
-        <a href="pages/blueprint.html" class="nav-link">Blueprint</a>
-        <a href="pages/project.html" class="nav-link">Project</a>
         <a href="pages/practice-sets.html" class="nav-link">Practice Sets</a>
         <a href="quiz.html" class="nav-link">MCQ Quiz</a>
         <a href="tools.html" class="nav-link">AI Solver</a>
@@ -50,99 +45,63 @@
     </div>
 
     <div id="mobile-menu" class="mobile-menu">
-      <a href="./" class="nav-link active">Home</a>
-      <a href="pages/mcqs.html" class="nav-link">MCQs</a>
       <a href="pages/notes.html" class="nav-link">Class Notes</a>
+      <a href="pages/mcqs.html" class="nav-link">MCQs</a>
       <a href="pages/ncert-solutions.html" class="nav-link">NCERT Solutions</a>
       <a href="pages/blueprint.html" class="nav-link">Blue Print</a>
-      <a href="pages/revision.html" class="nav-link">Revision</a>
       <a href="pages/project.html" class="nav-link">AI Project</a>
-      <a href="pages/practice-sets.html" class="nav-link">Practice Sets (1–10)</a>
-      <a href="quiz.html" class="nav-link">Interactive MCQ Quiz</a>
-      <a href="tools.html" class="nav-link">Confusion Matrix Solver</a>
+      <a href="pages/practice-sets.html" class="nav-link">Practice Sets</a>
+      <a href="quiz.html" class="nav-link">MCQ Quiz</a>
+      <a href="tools.html" class="nav-link">AI Solver</a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-card">
-        <div id="hero-badge" class="hero-badge">CBSE CLASS X • SUBJECT CODE 417</div>
-        <h1 id="hero-title">Artificial Intelligence (417) Official Portal</h1>
-        <p id="hero-subtitle">Complete Class X Annual Examination 2026-27 hub — Chapter-wise MCQs, Class Notes, NCERT Solutions, Pre-Board Blueprint, Revision Sheets, AI Project Files & 10 Practice Sets.</p>
+  <main class="container" style="padding-bottom:40px;">
+    <section class="hero" style="padding:36px 0 18px;">
+      <div class="hero-card" style="padding:34px 30px;">
+        <div id="hero-badge" class="hero-badge" style="margin-bottom:12px;">CBSE CLASS X • SUBJECT CODE 417</div>
+        <h1 id="hero-title" style="margin-bottom:10px;font-size:clamp(1.7rem,3.4vw,2.45rem);">Artificial Intelligence (417) Official Portal</h1>
+        <p id="hero-subtitle" style="margin-bottom:22px;">Chapter-wise Notes, MCQs, NCERT Solutions, Blueprint, Project Files &amp; Practice Sets.</p>
 
-        <div class="hero-cta">
-          <a href="#sec-practice-sets" class="btn-primary">Start Practice Sets →</a>
-          <a href="quiz.html" class="btn-secondary">Interactive MCQ Quiz</a>
-          <a href="tools.html" class="btn-secondary">Confusion Matrix Solver</a>
-          <a href="pages/project.html" class="btn-secondary">AI Project Templates</a>
+        <div class="search-wrap" style="max-width:520px;">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" class="search-input" type="search" placeholder="Search chapters, notes, NCERT, practice sets..." aria-label="Search resources">
+          <span class="kbd-hint">Ctrl+K</span>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div id="stat-total" class="stat-value">--</div>
-            <div class="stat-label">Total Study Slots</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-published" class="stat-value">--</div>
-            <div class="stat-label">Available Resources</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-practice" class="stat-value">--</div>
-            <div class="stat-label">Practice Sets (2026-27)</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-done" class="stat-value">0</div>
-            <div class="stat-label">Completed by You</div>
-          </div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span>Exam Readiness Progress</span>
-            <span id="progress-pct-label">0%</span>
-          </div>
-          <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-        </div>
-
-        <div id="resume-banner" class="resume-banner">
+        <div id="resume-banner" class="resume-banner" style="margin-top:16px;">
           <div>
-            <div style="font-size:0.75rem;font-weight:700;color:var(--accent-blue);text-transform:uppercase;">Continue Studying</div>
-            <div id="resume-title" style="font-weight:700;font-size:0.96rem;"></div>
+            <div style="font-size:0.74rem;font-weight:700;color:var(--accent-blue);text-transform:uppercase;">Continue Studying</div>
+            <div id="resume-title" style="font-weight:700;font-size:0.94rem;"></div>
           </div>
           <a id="resume-link" href="viewer.html" class="btn-primary btn-sm">Resume →</a>
         </div>
       </div>
     </section>
 
-    <section class="toolbar" aria-label="Search and Filters" style="margin-top:10px;">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input id="search-input" class="search-input" type="search" placeholder="Search chapter, notes, NCERT, practice set..." aria-label="Search resources">
-        <span class="kbd-hint">Ctrl+K</span>
-      </div>
-      <div class="view-toggle-group" aria-label="View Mode">
-        <button id="view-table-btn" type="button" class="view-toggle-btn active">☰ Index Table</button>
-        <button id="view-cards-btn" type="button" class="view-toggle-btn">⊞ Cards</button>
-      </div>
+    <section class="toolbar" aria-label="Section Filter" style="margin:10px 0 22px;">
       <div id="filter-pills" class="filter-pills"></div>
+      <div class="view-toggle-group" aria-label="View Mode">
+        <button id="view-table-btn" type="button" class="view-toggle-btn active">Table</button>
+        <button id="view-cards-btn" type="button" class="view-toggle-btn">Cards</button>
+      </div>
     </section>
 
     <div id="sections-root">
-      <div class="section-block"><p style="margin:0;color:var(--text-secondary);">Loading official AI (417) catalog...</p></div>
+      <div class="section-block"><p style="margin:0;color:var(--text-secondary);">Loading resources...</p></div>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong style="color:var(--text-main);">AI 417 Official Portal</strong> —
-        <span id="footer-copy">Official Class X Artificial Intelligence (417) Portal • Powered by HarshGuruJi</span>
+        <strong style="color:var(--text-main);">AI 417</strong> —
+        <span id="footer-copy">Official Class X Artificial Intelligence (417) Portal • HarshGuruJi</span>
       </div>
       <div class="footer-links">
-        <a href="https://webguruji.online" target="_blank" rel="noopener">HarshGuruJi Home</a>
-        <a href="https://donate.webguruji.online" target="_blank" rel="noopener">For Donation</a>
+        <a href="quiz.html">MCQ Quiz</a>
+        <a href="tools.html">AI Solver</a>
+        <a href="https://webguruji.online" target="_blank" rel="noopener">HarshGuruJi</a>
       </div>
     </div>
   </footer>

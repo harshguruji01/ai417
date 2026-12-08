@@ -216,16 +216,14 @@
           return `
             <tr>
               <td class="index-sno">#${escapeHtml(it.sno)}</td>
-              <td class="index-chapter">${escapeHtml(it.chapter || '')}</td>
-              <td>${escapeHtml(it.title || '')}</td>
+              <td class="index-chapter">
+                <div>${escapeHtml(it.chapter || '')}</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);font-weight:400;">${escapeHtml(it.title || '')}</div>
+              </td>
               <td>${stBadge}</td>
               <td>
                 <div class="index-actions">
-                  <button type="button" class="btn-primary btn-sm" data-row-edit="${escapeHtml(it.id)}">Edit</button>
-                  <button type="button" class="btn-secondary btn-sm" data-row-toggle="${idx}">${it.status === 'published' ? 'Hide' : 'Publish'}</button>
-                  <button type="button" class="btn-secondary btn-sm" data-row-up="${idx}" title="Move Up">↑</button>
-                  <button type="button" class="btn-secondary btn-sm" data-row-down="${idx}" title="Move Down">↓</button>
-                  <button type="button" class="btn-secondary btn-sm" data-row-del="${idx}" style="color:#FCA5A5;" title="Delete">🗑</button>
+                  <button type="button" class="btn-primary btn-sm" data-row-edit="${escapeHtml(it.id)}">Edit →</button>
                 </div>
               </td>
             </tr>
@@ -236,21 +234,20 @@
       pane.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
           <h2 style="margin:0;">${escapeHtml(sec.title)}</h2>
-          <button id="btn-add-item" type="button" class="btn-primary btn-sm">+ Add New Page / Chapter</button>
+          <button id="btn-add-item" type="button" class="btn-primary btn-sm">+ Add Chapter / Item</button>
         </div>
 
         <div class="index-table-wrap" style="margin-bottom:22px;">
           <table class="index-table">
             <thead>
               <tr>
-                <th>S.No.</th>
-                <th>Chapter / Unit</th>
-                <th>Resource Title</th>
+                <th>#</th>
+                <th>Chapter &amp; Resource</th>
                 <th>Status</th>
-                <th style="text-align:right;">Quick Actions</th>
+                <th style="text-align:right;">Manage</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No items yet. Click + Add New Page / Chapter.</td></tr>'}</tbody>
+            <tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;color:var(--text-secondary);">No items yet. Click + Add Chapter / Item.</td></tr>'}</tbody>
           </table>
         </div>
 

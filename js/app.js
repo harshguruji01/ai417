@@ -163,10 +163,8 @@
     const wrap = document.getElementById('filter-pills');
     if (!wrap) return;
     const sections = (catalog.sections || []).filter((s) => s.visible !== false);
-    const savedCount = getBookmarkSet().size;
     const pills = [
-      `<button class="pill ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">All Resources</button>`,
-      `<button class="pill ${activeFilter === '__saved__' ? 'active' : ''}" data-filter="__saved__">⭐ Saved (${savedCount})</button>`,
+      `<button class="pill ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">All</button>`,
       ...sections.map(
         (s) =>
           `<button class="pill ${activeFilter === s.id ? 'active' : ''}" data-filter="${escapeHtml(s.id)}">${escapeHtml(s.shortTitle || s.title)}</button>`
@@ -226,9 +224,7 @@
                   <td>${linkHtml}</td>
                   <td>
                     <div class="index-actions">
-                      ${dlUrl ? `<a href="${viewerUrl}" class="btn-secondary btn-sm" title="Open in Built-in Reader">Reader</a>` : ''}
-                      <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-bm="${escapeHtml(it.id)}" title="Bookmark">${isSaved ? '★' : '☆'}</button>
-                      <button type="button" class="btn-secondary btn-sm done-toggle" data-id="${escapeHtml(it.id)}" title="Mark Completed">${isDone ? '✅' : '○'}</button>
+                      ${dlUrl ? `<a href="${viewerUrl}" class="btn-secondary btn-sm" title="Built-in Reader">Reader</a>` : ''}
                     </div>
                   </td>
                 </tr>

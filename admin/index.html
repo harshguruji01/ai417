@@ -176,30 +176,28 @@
 
     <!-- Admin Dashboard -->
     <section id="admin-dashboard-view" style="display:none;">
-      <div class="toolbar" style="margin-top:24px;margin-bottom:12px;">
+      <div class="toolbar" style="margin-top:24px;margin-bottom:14px;">
         <div>
-          <h1 style="margin:0;font-size:1.55rem;">Portal Control Center</h1>
-          <p style="margin:2px 0 0;color:var(--text-secondary);font-size:0.88rem;">
-            Changes saved here automatically sync to all live user pages.
+          <h1 style="margin:0;font-size:1.45rem;">Admin Control Center</h1>
+          <p style="margin:2px 0 0;color:var(--text-secondary);font-size:0.86rem;">
+            Edit any chapter or page — changes sync live automatically.
           </p>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button id="btn-save-publish" type="button" class="btn-primary">💾 Save & Publish Live</button>
-          <button id="btn-add-section" type="button" class="btn-secondary">+ Add Section</button>
-          <button id="btn-export-json" type="button" class="btn-secondary">⬇ Export JSON</button>
-          <label class="btn-secondary" style="cursor:pointer;">
-            ⬆ Import JSON
-            <input id="input-import-json" type="file" accept=".json,application/json" style="display:none;">
-          </label>
-          <button id="btn-reset-default" type="button" class="btn-secondary">↺ Reset</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button id="btn-save-publish" type="button" class="btn-primary">💾 Save &amp; Publish Live</button>
+          <details style="position:relative;">
+            <summary class="btn-secondary" style="list-style:none;">More ▾</summary>
+            <div class="admin-panel" style="position:absolute;right:0;top:46px;min-width:190px;padding:10px;z-index:50;display:flex;flex-direction:column;gap:6px;">
+              <button id="btn-add-section" type="button" class="btn-secondary btn-sm" style="justify-content:flex-start;">+ Add Section</button>
+              <button id="btn-export-json" type="button" class="btn-secondary btn-sm" style="justify-content:flex-start;">⬇ Export JSON</button>
+              <label class="btn-secondary btn-sm" style="cursor:pointer;justify-content:flex-start;">
+                ⬆ Import JSON
+                <input id="input-import-json" type="file" accept=".json,application/json" style="display:none;">
+              </label>
+              <button id="btn-reset-default" type="button" class="btn-secondary btn-sm" style="justify-content:flex-start;">↺ Reset Defaults</button>
+            </div>
+          </details>
         </div>
-      </div>
-
-      <div class="stats-grid" style="margin-bottom:16px;">
-        <div class="stat-box"><div id="adm-stat-sections" class="stat-value">0</div><div class="stat-label">Sections</div></div>
-        <div class="stat-box"><div id="adm-stat-pub" class="stat-value">0</div><div class="stat-label">Published</div></div>
-        <div class="stat-box"><div id="adm-stat-soon" class="stat-value">0</div><div class="stat-label">Coming Soon</div></div>
-        <div class="stat-box"><div id="adm-stat-hidden" class="stat-value">0</div><div class="stat-label">Hidden</div></div>
       </div>
 
       <div id="admin-status-banner" class="toast-banner"></div>
