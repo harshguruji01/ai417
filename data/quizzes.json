@@ -1,0 +1,624 @@
+{
+  "chapters": [
+    {
+      "id": "ch1",
+      "sno": 1,
+      "title": "Communication Skills - II",
+      "questions": [
+        {
+          "q": "Which of the following is NOT one of the 7Cs of effective communication?",
+          "opts": [
+            "Clear",
+            "Concise",
+            "Complicated",
+            "Courteous"
+          ],
+          "ans": 2,
+          "exp": "The 7Cs are Clear, Concise, Concrete, Correct, Coherent, Complete, and Courteous."
+        },
+        {
+          "q": "In the communication cycle, the person who translates the idea into a message is the:",
+          "opts": [
+            "Receiver",
+            "Sender (Encoder)",
+            "Channel",
+            "Feedback"
+          ],
+          "ans": 1,
+          "exp": "The Sender encodes the message before transmitting it through a channel."
+        },
+        {
+          "q": "Which type of communication uses gestures, posture, and facial expressions?",
+          "opts": [
+            "Verbal",
+            "Written",
+            "Non-Verbal",
+            "Visual"
+          ],
+          "ans": 2,
+          "exp": "Non-verbal communication conveys messages through body language, posture, eye contact, and facial expressions."
+        },
+        {
+          "q": "Specific and descriptive response given to a sender about their message is called:",
+          "opts": [
+            "Noise",
+            "Barrier",
+            "Feedback",
+            "Encoding"
+          ],
+          "ans": 2,
+          "exp": "Feedback closes the communication loop and confirms understanding."
+        },
+        {
+          "q": "Noise or language differences during communication are examples of:",
+          "opts": [
+            "Channels",
+            "Communication Barriers",
+            "Feedback",
+            "7Cs"
+          ],
+          "ans": 1,
+          "exp": "Physical noise and linguistic differences act as barriers that distort the message."
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "sno": 2,
+      "title": "Self-Management Skills - II",
+      "questions": [
+        {
+          "q": "Which of the following is a healthy stress management technique?",
+          "opts": [
+            "Skipping sleep",
+            "Physical exercise & deep breathing",
+            "Ignoring deadlines",
+            "Overthinking"
+          ],
+          "ans": 1,
+          "exp": "Exercise, meditation, and deep breathing reduce cortisol and improve focus."
+        },
+        {
+          "q": "The ability to identify and manage one's own emotions as well as others' emotions is:",
+          "opts": [
+            "Emotional Intelligence",
+            "Time Blocking",
+            "Self-Doubt",
+            "Multitasking"
+          ],
+          "ans": 0,
+          "exp": "Emotional Intelligence includes emotional awareness, harnessing emotions, and managing emotions."
+        },
+        {
+          "q": "In SMART goals, what does the letter 'M' stand for?",
+          "opts": [
+            "Manageable",
+            "Measurable",
+            "Motivational",
+            "Meaningful"
+          ],
+          "ans": 1,
+          "exp": "SMART stands for Specific, Measurable, Achievable, Realistic, and Time-bound."
+        },
+        {
+          "q": "Working without constant supervision and taking ownership of tasks shows:",
+          "opts": [
+            "Self-Reliance / Working Independently",
+            "Dependency",
+            "Procrastination",
+            "Burnout"
+          ],
+          "ans": 0,
+          "exp": "Independent workers are self-aware, self-motivated, and self-regulated."
+        },
+        {
+          "q": "A feeling of worry or pressure caused by demanding situations is known as:",
+          "opts": [
+            "Eustress only",
+            "Stress",
+            "Feedback",
+            "Confidence"
+          ],
+          "ans": 1,
+          "exp": "Stress is our emotional, mental, physical, and social reaction to perceived demands or threats."
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "sno": 3,
+      "title": "ICT Skills - II",
+      "questions": [
+        {
+          "q": "Which software acts as an interface between the user and computer hardware?",
+          "opts": [
+            "Spreadsheet",
+            "Operating System",
+            "Antivirus",
+            "Browser"
+          ],
+          "ans": 1,
+          "exp": "The Operating System manages hardware, memory, files, and user interfaces."
+        },
+        {
+          "q": "Which keyboard shortcut permanently deletes a file without sending it to Recycle Bin in Windows?",
+          "opts": [
+            "Ctrl + D",
+            "Shift + Delete",
+            "Alt + Delete",
+            "Ctrl + X"
+          ],
+          "ans": 1,
+          "exp": "Shift + Delete bypasses the Recycle Bin and deletes the file directly."
+        },
+        {
+          "q": "Malicious software that disguises itself as legitimate software is called a:",
+          "opts": [
+            "Firewall",
+            "Trojan Horse",
+            "Cookie",
+            "Compiler"
+          ],
+          "ans": 1,
+          "exp": "A Trojan Horse appears harmless or useful to trick users into installing it."
+        },
+        {
+          "q": "Temporary files can be cleaned in Windows to:",
+          "opts": [
+            "Free up disk space and improve speed",
+            "Format the hard drive",
+            "Delete the OS",
+            "Disable Wi-Fi"
+          ],
+          "ans": 0,
+          "exp": "Removing temp files reclaims storage and keeps system performance smooth."
+        },
+        {
+          "q": "Which of these is an example of a Mobile Operating System?",
+          "opts": [
+            "Ubuntu Desktop",
+            "Android",
+            "MS-DOS",
+            "macOS Server"
+          ],
+          "ans": 1,
+          "exp": "Android (and iOS) are dedicated mobile operating systems."
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "sno": 4,
+      "title": "Green Skills - II",
+      "questions": [
+        {
+          "q": "How many Sustainable Development Goals (SDGs) were adopted by the United Nations for 2030?",
+          "opts": [
+            "10",
+            "12",
+            "17",
+            "21"
+          ],
+          "ans": 2,
+          "exp": "The UN 2030 Agenda defines 17 Sustainable Development Goals (SDGs)."
+        },
+        {
+          "q": "Development that meets present needs without compromising future generations is:",
+          "opts": [
+            "Industrialization",
+            "Sustainable Development",
+            "Urbanization",
+            "Deforestation"
+          ],
+          "ans": 1,
+          "exp": "Sustainable development balances economic growth, social inclusion, and environmental care."
+        },
+        {
+          "q": "Which of the following is a renewable source of energy?",
+          "opts": [
+            "Coal",
+            "Solar Energy",
+            "Petroleum",
+            "Natural Gas"
+          ],
+          "ans": 1,
+          "exp": "Solar, wind, and hydro power are renewable and clean energy sources."
+        },
+        {
+          "q": "The 4Rs of waste management include Reduce, Reuse, Recycle, and:",
+          "opts": [
+            "Remove",
+            "Refuse / Recover",
+            "Replace",
+            "Repeat"
+          ],
+          "ans": 1,
+          "exp": "Refusing single-use plastics and recovering energy/materials complements Reduce, Reuse, Recycle."
+        },
+        {
+          "q": "Organic farming helps sustainable development primarily by:",
+          "opts": [
+            "Increasing chemical pesticides",
+            "Protecting soil fertility without synthetic chemicals",
+            "Cutting down forests",
+            "Wasting groundwater"
+          ],
+          "ans": 1,
+          "exp": "Organic farming avoids chemical fertilizers and preserves soil biodiversity."
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "sno": 5,
+      "title": "Entrepreneurial Skills - II",
+      "questions": [
+        {
+          "q": "Which quality helps an entrepreneur bounce back after a business failure?",
+          "opts": [
+            "Perseverance / Resilience",
+            "Fear of risk",
+            "Impatience",
+            "Rigidity"
+          ],
+          "ans": 0,
+          "exp": "Perseverance and learning from failure are core traits of successful entrepreneurs."
+        },
+        {
+          "q": "Which of the following is a MYTH about entrepreneurship?",
+          "opts": [
+            "Entrepreneurs solve problems",
+            "Every business idea needs to be unique or require huge capital",
+            "Entrepreneurs take calculated risks",
+            "Entrepreneurs create jobs"
+          ],
+          "ans": 1,
+          "exp": "A common myth is that you need a brand-new invention or massive money to start."
+        },
+        {
+          "q": "What positive impact do entrepreneurs have on society?",
+          "opts": [
+            "Create employment and drive innovation",
+            "Increase monopoly prices",
+            "Reduce product choices",
+            "Stop local trade"
+          ],
+          "ans": 0,
+          "exp": "Entrepreneurs generate jobs, raise living standards, and introduce useful solutions."
+        },
+        {
+          "q": "Taking risks after evaluating pros, cons, and market demand is called:",
+          "opts": [
+            "Gambling",
+            "Calculated risk-taking",
+            "Avoidance",
+            "Overconfidence"
+          ],
+          "ans": 1,
+          "exp": "Entrepreneurs take calculated, researched risks rather than blind gambles."
+        },
+        {
+          "q": "Which function of an entrepreneur involves arranging raw materials, money, and staff?",
+          "opts": [
+            "Resource Management / Organizing",
+            "Ignoring accounts",
+            "Passive waiting",
+            "Consuming"
+          ],
+          "ans": 0,
+          "exp": "Managing and organizing resources efficiently is a primary entrepreneurial function."
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "sno": 6,
+      "title": "Revisiting AI Project Cycle & Ethical Frameworks for AI",
+      "questions": [
+        {
+          "q": "Which is the FIRST stage of the AI Project Cycle?",
+          "opts": [
+            "Modelling",
+            "Problem Scoping",
+            "Evaluation",
+            "Deployment"
+          ],
+          "ans": 1,
+          "exp": "The AI Project Cycle begins with Problem Scoping using the 4Ws Problem Canvas."
+        },
+        {
+          "q": "The 4Ws in the Problem Canvas stand for:",
+          "opts": [
+            "Who, What, Where, Why",
+            "When, Which, Whose, Why",
+            "Who, Whom, What, Which",
+            "What, Why, When, How"
+          ],
+          "ans": 0,
+          "exp": "Who (stakeholders), What (problem), Where (context/location), Why (value of solving it)."
+        },
+        {
+          "q": "Which Bioethics principle means 'Do no harm'?",
+          "opts": [
+            "Beneficence",
+            "Non-maleficence",
+            "Autonomy",
+            "Justice"
+          ],
+          "ans": 1,
+          "exp": "Non-maleficence requires AI systems to avoid causing harm to users or society."
+        },
+        {
+          "q": "Unfair prejudice in AI predictions caused by skewed training data is known as:",
+          "opts": [
+            "AI Bias",
+            "Overfitting",
+            "Tokenization",
+            "Normalization"
+          ],
+          "ans": 0,
+          "exp": "AI Bias occurs when training data reflects human prejudices or lacks diversity."
+        },
+        {
+          "q": "Which stage tests an AI model on unseen data using metrics like Accuracy and F1 Score?",
+          "opts": [
+            "Data Acquisition",
+            "Evaluation",
+            "Data Exploration",
+            "Problem Scoping"
+          ],
+          "ans": 1,
+          "exp": "Evaluation measures how well a trained model generalizes to new, unseen test data."
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "sno": 7,
+      "title": "Advanced Concepts of Modeling in AI",
+      "questions": [
+        {
+          "q": "In which AI approach do developers manually write rules and relationships?",
+          "opts": [
+            "Learning-based approach",
+            "Rule-based approach",
+            "Deep Learning",
+            "Reinforcement Learning"
+          ],
+          "ans": 1,
+          "exp": "Rule-based models follow static, pre-programmed if-then rules defined by humans."
+        },
+        {
+          "q": "Predicting house prices (a continuous numerical value) is an example of:",
+          "opts": [
+            "Classification",
+            "Regression",
+            "Clustering",
+            "Association"
+          ],
+          "ans": 1,
+          "exp": "Regression predicts continuous quantities, whereas Classification predicts discrete categories."
+        },
+        {
+          "q": "Grouping unlabeled customer data into segments based on similarity is:",
+          "opts": [
+            "Supervised Classification",
+            "Unsupervised Clustering",
+            "Linear Regression",
+            "Decision Tree"
+          ],
+          "ans": 1,
+          "exp": "Clustering is an unsupervised learning task that groups unlabeled data points."
+        },
+        {
+          "q": "Which learning paradigm trains an agent using rewards and penalties?",
+          "opts": [
+            "Supervised Learning",
+            "Unsupervised Learning",
+            "Reinforcement Learning",
+            "Rule-based"
+          ],
+          "ans": 2,
+          "exp": "Reinforcement Learning optimizes behavior through trial-and-error feedback (rewards/penalties)."
+        },
+        {
+          "q": "In an Artificial Neural Network, the layer that processes features between input and output is the:",
+          "opts": [
+            "Hidden Layer",
+            "Header Layer",
+            "Storage Layer",
+            "Display Layer"
+          ],
+          "ans": 0,
+          "exp": "Hidden layers extract hierarchical patterns between the input layer and output layer."
+        }
+      ]
+    },
+    {
+      "id": "ch8",
+      "sno": 8,
+      "title": "Evaluating Models",
+      "questions": [
+        {
+          "q": "When a model predicts 'Positive' and the actual reality is 'Negative', it is a:",
+          "opts": [
+            "True Positive (TP)",
+            "False Positive (FP)",
+            "True Negative (TN)",
+            "False Negative (FN)"
+          ],
+          "ans": 1,
+          "exp": "Predicted Yes + Actual No = False Positive (Type I error)."
+        },
+        {
+          "q": "Which metric is the harmonic mean of Precision and Recall?",
+          "opts": [
+            "Accuracy",
+            "F1 Score",
+            "Error Rate",
+            "Specificity"
+          ],
+          "ans": 1,
+          "exp": "F1 Score = 2 * (Precision * Recall) / (Precision + Recall)."
+        },
+        {
+          "q": "If a model memorizes training data and performs poorly on unseen test data, it suffers from:",
+          "opts": [
+            "Overfitting",
+            "Underfitting",
+            "High Precision",
+            "Data Augmentation"
+          ],
+          "ans": 0,
+          "exp": "Overfitting happens when a model learns noise in training data and fails to generalize."
+        },
+        {
+          "q": "In medical disease screening where missing a sick patient is dangerous, which metric is most critical?",
+          "opts": [
+            "Recall",
+            "Specificity only",
+            "Training Speed",
+            "File Size"
+          ],
+          "ans": 0,
+          "exp": "High Recall minimizes False Negatives (missed positive cases)."
+        },
+        {
+          "q": "Accuracy is calculated using the Confusion Matrix formula:",
+          "opts": [
+            "(TP + TN) / (TP + TN + FP + FN)",
+            "TP / (TP + FP)",
+            "TP / (TP + FN)",
+            "(FP + FN) / Total"
+          ],
+          "ans": 0,
+          "exp": "Accuracy is total correct predictions (TP + TN) divided by all predictions."
+        }
+      ]
+    },
+    {
+      "id": "ch9",
+      "sno": 9,
+      "title": "Computer Vision",
+      "questions": [
+        {
+          "q": "The smallest unit of a digital image is called a:",
+          "opts": [
+            "Voxel",
+            "Pixel",
+            "Byte",
+            "Kernel"
+          ],
+          "ans": 1,
+          "exp": "Pixel (Picture Element) is the smallest addressable element in a 2D image."
+        },
+        {
+          "q": "In a standard 8-bit grayscale image, pixel intensity values range from:",
+          "opts": [
+            "0 to 100",
+            "0 to 255",
+            "1 to 256",
+            "-128 to 127"
+          ],
+          "ans": 1,
+          "exp": "0 represents pure black and 255 represents pure white (2^8 = 256 levels)."
+        },
+        {
+          "q": "A standard color image uses which three primary color channels?",
+          "opts": [
+            "CYM",
+            "RGB (Red, Green, Blue)",
+            "HSV",
+            "BW"
+          ],
+          "ans": 1,
+          "exp": "Digital displays and Computer Vision pipelines represent color images in RGB channels."
+        },
+        {
+          "q": "Finding both the object's class AND its bounding box coordinates in an image is:",
+          "opts": [
+            "Image Classification",
+            "Object Detection",
+            "Edge Blurring",
+            "Grayscale Conversion"
+          ],
+          "ans": 1,
+          "exp": "Object Detection classifies objects and localizes them with bounding boxes."
+        },
+        {
+          "q": "Which neural network layer slides a small filter/kernel across an image to extract features?",
+          "opts": [
+            "Convolutional Layer",
+            "Output Softmax",
+            "Dropout Only",
+            "Tokenizer"
+          ],
+          "ans": 0,
+          "exp": "Convolutional layers apply filters (kernels) to detect edges, textures, and shapes."
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "sno": 10,
+      "title": "Natural Language Processing",
+      "questions": [
+        {
+          "q": "Breaking a paragraph into individual words or sentences in NLP is called:",
+          "opts": [
+            "Tokenization",
+            "Stemming",
+            "Lemmatization",
+            "Convolution"
+          ],
+          "ans": 0,
+          "exp": "Tokenization splits text into smaller units called tokens (sentences or words)."
+        },
+        {
+          "q": "Common words like 'is', 'the', 'and', 'in' removed before NLP analysis are called:",
+          "opts": [
+            "Keywords",
+            "Stop Words",
+            "Tokens",
+            "Vectors"
+          ],
+          "ans": 1,
+          "exp": "Stop words carry minimal semantic weight and are filtered out during text normalization."
+        },
+        {
+          "q": "Which technique converts words to their meaningful dictionary root form (e.g., 'better' -> 'good')?",
+          "opts": [
+            "Stemming",
+            "Lemmatization",
+            "Bag of Words",
+            "One-Hot"
+          ],
+          "ans": 1,
+          "exp": "Lemmatization produces a valid dictionary word (lemma), unlike crude suffix-stripping in Stemming."
+        },
+        {
+          "q": "Bag of Words (BoW) produces two outputs: a vocabulary of unique words and:",
+          "opts": [
+            "Word Frequencies",
+            "Pixel Grids",
+            "Audio Waveforms",
+            "SQL Tables"
+          ],
+          "ans": 0,
+          "exp": "BoW builds a vocabulary and counts how often each word occurs in each document."
+        },
+        {
+          "q": "TF-IDF gives HIGHER weight to words that:",
+          "opts": [
+            "Appear frequently in one document but rarely across all documents",
+            "Appear in every single document",
+            "Are stop words",
+            "Are punctuation marks"
+          ],
+          "ans": 0,
+          "exp": "TF-IDF highlights distinctive, informative words specific to a document."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "AI 417 Official Portal — HarshGuruJi",
+  "short_name": "AI 417",
+  "description": "Official CBSE Class X Artificial Intelligence (417) portal — Notes, MCQs, NCERT Solutions, Blueprint, Project Files & Practice Sets.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#775BFF",
+  "orientation": "portrait-primary"
+}

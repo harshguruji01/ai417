@@ -391,7 +391,27 @@
         </div>
       </div>
       ${bodyHtml}
+      <div class="section-block" style="margin-top:20px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <strong style="font-size:0.95rem;">📝 My Quick Study Notes (Saved on this device)</strong>
+          <span id="scratchpad-status" style="font-size:0.78rem;color:var(--accent-green);"></span>
+        </div>
+        <textarea id="student-scratchpad" class="field-textarea" style="width:100%;min-height:90px;padding:12px;border-radius:12px;border:1px solid var(--border-soft);background:var(--bg-primary);color:var(--text-main);font-family:inherit;font-size:0.88rem;" placeholder="Write key formulas, doubts, or revision points for ${escapeHtml(it.title)}..."></textarea>
+      </div>
     `;
+
+    const padEl = document.getElementById('student-scratchpad');
+    const padStatus = document.getElementById('scratchpad-status');
+    if (padEl) {
+      const padKey = `ai417_note_${it.id}`;
+      try { padEl.value = localStorage.getItem(padKey) || ''; } catch (_) {}
+      padEl.addEventListener('input', () => {
+        try {
+          localStorage.setItem(padKey, padEl.value);
+          if (padStatus) padStatus.textContent = 'Saved ✓';
+        } catch (_) {}
+      });
+    }
 
     if (fileUrl && !(Array.isArray(it.subFiles) && it.subFiles.length > 0)) {
       initLivePdfViewer(fileUrl, it.title);
@@ -646,6 +666,10 @@
           if (currentCatalog) renderSections(currentCatalog);
         }
       });
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(getPrefix() + 'sw.js').catch(() => {});
     }
 
     if (window.AI417Sync) {

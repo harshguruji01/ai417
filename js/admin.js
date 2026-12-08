@@ -335,7 +335,14 @@
       <div class="two-col">
         <div class="field-group">
           <label class="field-label">PDF / Document Path or URL</label>
-          <input id="ed-it-file" class="field-input" placeholder="docs/example.pdf or https://..." value="${escapeHtml(it.file || '')}">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="ed-it-file" class="field-input" placeholder="docs/example.pdf or https://..." value="${escapeHtml(it.file || '')}">
+            <label class="btn-secondary btn-sm" style="cursor:pointer;white-space:nowrap;" title="Upload PDF to Cloud">
+              📤 Upload PDF
+              <input id="ed-pdf-upload" type="file" accept=".pdf,application/pdf,.docx" style="display:none;">
+            </label>
+          </div>
+          <div id="ed-upload-status" style="font-size:0.78rem;color:var(--accent-blue);margin-top:4px;"></div>
         </div>
         <div class="field-group">
           <label class="field-label">Resource Type</label>
@@ -360,6 +367,33 @@
         <a href="../viewer.html?id=${encodeURIComponent(it.id)}" target="_blank" class="btn-secondary">Preview in Viewer ↗</a>
       </div>
     `;
+
+    document.getElementById('ed-pdf-upload').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('ed-upload-status');
+      const sb = window.AI417Sync.getSupabase();
+      if (!sb) {
+        if (statusEl) statusEl.textContent = 'Supabase client unavailable.';
+        return;
+      }
+      if (statusEl) statusEl.textContent = `Uploading ${file.name}...`;
+      try {
+        const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]+/g, '-')}`;
+        const { error } = await sb.storage.from('ai417-docs').upload(cleanName, file, { upsert: true });
+        if (error) throw error;
+        const { data } = sb.storage.from('ai417-docs').getPublicUrl(cleanName);
+        if (data && data.publicUrl) {
+          document.getElementById('ed-it-file').value = data.publicUrl;
+          document.getElementById('ed-it-status').value = 'published';
+          document.getElementById('ed-it-type').value = 'pdf';
+          if (statusEl) statusEl.textContent = 'Uploaded ✓ Click Save Page & Publish Live.';
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Upload failed: ' + err.message;
+      }
+      e.target.value = '';
+    });
 
     document.getElementById('ed-it-html').addEventListener('input', (e) => {
       const prevEl = document.getElementById('ed-html-preview');

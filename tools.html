@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-adsense-account" content="ca-pub-7706204118195419">
+  <title>Confusion Matrix & AI (417) Formula Solver — CBSE Class X</title>
+  <link rel="canonical" href="https://ai417.webguruji.online/tools.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .cm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .cm-cell {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-glass);
+    }
+    .cm-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .step-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          AI 417 Solver
+          <span class="brand-sub">ai417.webguruji.online</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="./" class="nav-link">Home</a>
+        <a href="quiz.html" class="nav-link">MCQ Quiz</a>
+        <a href="tools.html" class="nav-link active">AI Solver</a>
+        <a href="pages/notes.html" class="nav-link">Notes</a>
+        <a href="pages/practice-sets.html" class="nav-link">Practice Sets</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☀️</button>
+        <button id="hamburger-btn" class="icon-btn hamburger" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu">
+      <a href="./" class="nav-link">Home</a>
+      <a href="quiz.html" class="nav-link">MCQ Quiz</a>
+      <a href="tools.html" class="nav-link active">AI Solver</a>
+      <a href="pages/notes.html" class="nav-link">Class Notes</a>
+      <a href="pages/practice-sets.html" class="nav-link">Practice Sets</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 20px 60px;">
+    <section class="hero-card" style="padding:28px;margin-bottom:24px;">
+      <div class="hero-badge">UNIT 3 EVALUATION • BOARD NUMERICAL SOLVER</div>
+      <h1 style="margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.2rem);">Confusion Matrix &amp; F1-Score Calculator</h1>
+      <p style="margin:0;color:var(--text-secondary);">Enter TP, FP, FN, and TN to get complete step-by-step CBSE Board Exam formulas for Accuracy, Precision, Recall, and F1 Score.</p>
+    </section>
+
+    <div class="two-col" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+      <section class="section-block" style="margin-bottom:0;">
+        <h2 style="margin:0 0 6px;">1. Enter Confusion Matrix Values</h2>
+        <p style="margin:0 0 12px;color:var(--text-secondary);font-size:0.86rem;">Try a sample board numerical or type your own values:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn-secondary btn-sm" onclick="loadSample(50,10,5,35)">Sample 1 (Medical)</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="loadSample(80,20,10,90)">Sample 2 (Spam)</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="loadSample(45,15,5,35)">Sample 3 (Rain)</button>
+        </div>
+
+        <div class="cm-grid">
+          <div class="cm-cell" style="border-color:rgba(23,201,139,0.4);">
+            <strong style="color:var(--accent-green);">True Positive (TP)</strong>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">Pred: Yes | Actual: Yes</div>
+            <input id="in-tp" type="number" min="0" class="cm-input" value="50">
+          </div>
+          <div class="cm-cell" style="border-color:rgba(245,158,11,0.4);">
+            <strong style="color:var(--accent-amber);">False Positive (FP)</strong>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">Pred: Yes | Actual: No</div>
+            <input id="in-fp" type="number" min="0" class="cm-input" value="10">
+          </div>
+          <div class="cm-cell" style="border-color:rgba(239,68,68,0.4);">
+            <strong style="color:#FCA5A5;">False Negative (FN)</strong>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">Pred: No | Actual: Yes</div>
+            <input id="in-fn" type="number" min="0" class="cm-input" value="5">
+          </div>
+          <div class="cm-cell" style="border-color:rgba(36,185,255,0.4);">
+            <strong style="color:var(--accent-blue);">True Negative (TN)</strong>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">Pred: No | Actual: No</div>
+            <input id="in-tn" type="number" min="0" class="cm-input" value="35">
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" style="margin-bottom:0;">
+        <h2 style="margin:0 0 14px;">2. Step-by-Step Board Solution</h2>
+        <div id="cm-results"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>Official Class X Artificial Intelligence (417) Portal • Powered by HarshGuruJi</div>
+      <div class="footer-links">
+        <a href="./">Portal Home</a>
+        <a href="quiz.html">Interactive MCQ Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const THEME_KEY = 'ai417_theme';
+    const saved = localStorage.getItem(THEME_KEY) || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    const tbtn = document.getElementById('theme-toggle');
+    if (tbtn) {
+      tbtn.innerHTML = saved === 'dark' ? '☀️' : '🌙';
+      tbtn.addEventListener('click', () => {
+        const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+        tbtn.innerHTML = next === 'dark' ? '☀️' : '🌙';
+      });
+    }
+    document.getElementById('hamburger-btn')?.addEventListener('click', () => {
+      document.getElementById('mobile-menu')?.classList.toggle('open');
+    });
+
+    function loadSample(tp, fp, fn, tn) {
+      document.getElementById('in-tp').value = tp;
+      document.getElementById('in-fp').value = fp;
+      document.getElementById('in-fn').value = fn;
+      document.getElementById('in-tn').value = tn;
+      compute();
+    }
+
+    function compute() {
+      const tp = Math.max(0, Number(document.getElementById('in-tp').value) || 0);
+      const fp = Math.max(0, Number(document.getElementById('in-fp').value) || 0);
+      const fn = Math.max(0, Number(document.getElementById('in-fn').value) || 0);
+      const tn = Math.max(0, Number(document.getElementById('in-tn').value) || 0);
+      const total = tp + fp + fn + tn;
+
+      const acc = total > 0 ? (tp + tn) / total : 0;
+      const prec = (tp + fp) > 0 ? tp / (tp + fp) : 0;
+      const rec = (tp + fn) > 0 ? tp / (tp + fn) : 0;
+      const f1 = (prec + rec) > 0 ? (2 * prec * rec) / (prec + rec) : 0;
+
+      document.getElementById('cm-results').innerHTML = `
+        <div class="step-card">
+          <div style="font-size:0.8rem;color:var(--accent-blue);font-weight:700;">ACCURACY</div>
+          <div style="font-size:0.86rem;color:var(--text-secondary);">= (TP + TN) / Total = (${tp} + ${tn}) / ${total}</div>
+          <div style="font-size:1.35rem;font-weight:800;margin-top:4px;">${(acc * 100).toFixed(2)}% <span style="font-size:0.88rem;color:var(--text-muted);">(${acc.toFixed(4)})</span></div>
+        </div>
+        <div class="step-card">
+          <div style="font-size:0.8rem;color:var(--accent-green);font-weight:700;">PRECISION</div>
+          <div style="font-size:0.86rem;color:var(--text-secondary);">= TP / (TP + FP) = ${tp} / (${tp} + ${fp})</div>
+          <div style="font-size:1.35rem;font-weight:800;margin-top:4px;">${(prec * 100).toFixed(2)}% <span style="font-size:0.88rem;color:var(--text-muted);">(${prec.toFixed(4)})</span></div>
+        </div>
+        <div class="step-card">
+          <div style="font-size:0.8rem;color:var(--accent-amber);font-weight:700;">RECALL</div>
+          <div style="font-size:0.86rem;color:var(--text-secondary);">= TP / (TP + FN) = ${tp} / (${tp} + ${fn})</div>
+          <div style="font-size:1.35rem;font-weight:800;margin-top:4px;">${(rec * 100).toFixed(2)}% <span style="font-size:0.88rem;color:var(--text-muted);">(${rec.toFixed(4)})</span></div>
+        </div>
+        <div class="step-card">
+          <div style="font-size:0.8rem;color:var(--accent-purple);font-weight:700;">F1 SCORE</div>
+          <div style="font-size:0.86rem;color:var(--text-secondary);">= 2 × (Precision × Recall) / (Precision + Recall)</div>
+          <div style="font-size:1.35rem;font-weight:800;margin-top:4px;">${f1.toFixed(4)} <span style="font-size:0.88rem;color:var(--text-muted);">(${(f1 * 100).toFixed(2)}%)</span></div>
+        </div>
+      `;
+    }
+
+    ['in-tp', 'in-fp', 'in-fn', 'in-tn'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', compute);
+    });
+    compute();
+  </script>
+</body>
+</html>
