@@ -3,8 +3,10 @@
   const DONE_KEY = 'ai417_completed_items';
   const BOOKMARK_KEY = 'ai417_bookmarks_v1';
   const LAST_VIEWED_KEY = 'ai417_last_viewed_v1';
+  const VIEW_MODE_KEY = 'ai417_view_mode';
   let currentCatalog = null;
   let activeFilter = document.body.dataset.defaultSection || 'all';
+  let viewMode = localStorage.getItem(VIEW_MODE_KEY) || 'table';
   let searchQuery = '';
   let studyTimerInterval = null;
 
@@ -203,45 +205,93 @@
         });
         if (items.length === 0) return '';
 
-        const cards = items
-          .map((it) => {
-            const isPub = it.status === 'published' && (it.file || it.customHtml || (it.subFiles && it.subFiles.length));
-            const isDone = doneSet.has(it.id);
-            const isSaved = bookmarkSet.has(it.id);
-            const viewerUrl = `${prefix}viewer.html?id=${encodeURIComponent(it.id)}`;
-            const dlUrl = it.file ? resolveAssetUrl(it.file) : '';
-            const openInNewTab = sec.id === 'practice-sets' && dlUrl;
-            const primaryHref = openInNewTab ? dlUrl : viewerUrl;
-            const primaryAttrs = openInNewTab ? ' target="_blank" rel="noopener"' : '';
-            return `
-              <article class="resource-card">
-                <div>
-                  <div class="resource-top">
-                    <span class="sno-badge">#${escapeHtml(it.sno)} • ${escapeHtml(sec.shortTitle || sec.title)}</span>
-                    <div style="display:flex;align-items:center;gap:6px;">
+        let bodyContent = '';
+        if (viewMode === 'table') {
+          const rows = items
+            .map((it) => {
+              const isPub = it.status === 'published' && (it.file || it.customHtml || (it.subFiles && it.subFiles.length));
+              const isDone = doneSet.has(it.id);
+              const isSaved = bookmarkSet.has(it.id);
+              const viewerUrl = `${prefix}viewer.html?id=${encodeURIComponent(it.id)}`;
+              const dlUrl = it.file ? resolveAssetUrl(it.file) : '';
+              const directOpenUrl = dlUrl || viewerUrl;
+              const openNewTab = !!dlUrl;
+              const linkHtml = isPub
+                ? `<a href="${directOpenUrl}"${openNewTab ? ' target="_blank" rel="noopener"' : ''} class="index-file-link">${escapeHtml(it.title)} ↗</a>`
+                : `<span style="color:var(--text-muted);font-size:0.86rem;">Coming Soon</span>`;
+              return `
+                <tr>
+                  <td class="index-sno">#${escapeHtml(it.sno)}</td>
+                  <td class="index-chapter">${escapeHtml(it.chapter || it.title)}</td>
+                  <td>${linkHtml}</td>
+                  <td>
+                    <div class="index-actions">
+                      ${dlUrl ? `<a href="${viewerUrl}" class="btn-secondary btn-sm" title="Open in Built-in Reader">Reader</a>` : ''}
                       <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-bm="${escapeHtml(it.id)}" title="Bookmark">${isSaved ? '★' : '☆'}</button>
-                      <span class="status-badge ${isPub ? 'status-published' : 'status-coming'}">
-                        ${isPub ? 'Available' : 'Coming Soon'}
-                      </span>
+                      <button type="button" class="btn-secondary btn-sm done-toggle" data-id="${escapeHtml(it.id)}" title="Mark Completed">${isDone ? '✅' : '○'}</button>
                     </div>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+          bodyContent = `
+            <div class="index-table-wrap">
+              <table class="index-table">
+                <thead>
+                  <tr>
+                    <th>S.No.</th>
+                    <th>Chapter / Topic</th>
+                    <th>Link to Open File</th>
+                    <th style="text-align:right;">Tools</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          const cards = items
+            .map((it) => {
+              const isPub = it.status === 'published' && (it.file || it.customHtml || (it.subFiles && it.subFiles.length));
+              const isDone = doneSet.has(it.id);
+              const isSaved = bookmarkSet.has(it.id);
+              const viewerUrl = `${prefix}viewer.html?id=${encodeURIComponent(it.id)}`;
+              const dlUrl = it.file ? resolveAssetUrl(it.file) : '';
+              const openInNewTab = sec.id === 'practice-sets' && dlUrl;
+              const primaryHref = openInNewTab ? dlUrl : viewerUrl;
+              const primaryAttrs = openInNewTab ? ' target="_blank" rel="noopener"' : '';
+              return `
+                <article class="resource-card">
+                  <div>
+                    <div class="resource-top">
+                      <span class="sno-badge">#${escapeHtml(it.sno)} • ${escapeHtml(sec.shortTitle || sec.title)}</span>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-bm="${escapeHtml(it.id)}" title="Bookmark">${isSaved ? '★' : '☆'}</button>
+                        <span class="status-badge ${isPub ? 'status-published' : 'status-coming'}">
+                          ${isPub ? 'Available' : 'Coming Soon'}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="resource-chapter" style="margin-top:10px;">${escapeHtml(it.chapter || '')}</div>
+                    <h3 class="resource-title">${escapeHtml(it.title)}</h3>
+                    <p class="resource-desc">${escapeHtml(it.description || '')}</p>
                   </div>
-                  <div class="resource-chapter" style="margin-top:10px;">${escapeHtml(it.chapter || '')}</div>
-                  <h3 class="resource-title">${escapeHtml(it.title)}</h3>
-                  <p class="resource-desc">${escapeHtml(it.description || '')}</p>
-                </div>
-                <div class="resource-actions">
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <a href="${primaryHref}"${primaryAttrs} class="btn-primary btn-sm">${isPub ? 'Open Resource →' : 'View Details'}</a>
-                    ${dlUrl ? `<a href="${dlUrl}" download class="btn-secondary btn-sm" title="Download">⬇ PDF</a>` : ''}
+                  <div class="resource-actions">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <a href="${primaryHref}"${primaryAttrs} class="btn-primary btn-sm">${isPub ? 'Open Resource →' : 'View Details'}</a>
+                      ${dlUrl ? `<a href="${dlUrl}" download class="btn-secondary btn-sm" title="Download">⬇ PDF</a>` : ''}
+                    </div>
+                    <button type="button" class="btn-secondary btn-sm done-toggle" data-id="${escapeHtml(it.id)}" title="Mark Completed">
+                      ${isDone ? '✅ Done' : '○ Mark'}
+                    </button>
                   </div>
-                  <button type="button" class="btn-secondary btn-sm done-toggle" data-id="${escapeHtml(it.id)}" title="Mark Completed">
-                    ${isDone ? '✅ Done' : '○ Mark'}
-                  </button>
-                </div>
-              </article>
-            `;
-          })
-          .join('');
+                </article>
+              `;
+            })
+            .join('');
+          bodyContent = `<div class="items-grid">${cards}</div>`;
+        }
 
         return `
           <section class="section-block" id="sec-${escapeHtml(sec.id)}">
@@ -252,7 +302,7 @@
               </div>
               <span class="sno-badge">${items.length} items</span>
             </div>
-            <div class="items-grid">${cards}</div>
+            ${bodyContent}
           </section>
         `;
       })
@@ -651,6 +701,30 @@
   document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
     initMobileMenu();
+
+    const tableBtn = document.getElementById('view-table-btn');
+    const cardsBtn = document.getElementById('view-cards-btn');
+    function syncViewButtons() {
+      if (tableBtn) tableBtn.classList.toggle('active', viewMode === 'table');
+      if (cardsBtn) cardsBtn.classList.toggle('active', viewMode === 'cards');
+    }
+    syncViewButtons();
+    if (tableBtn) {
+      tableBtn.addEventListener('click', () => {
+        viewMode = 'table';
+        try { localStorage.setItem(VIEW_MODE_KEY, viewMode); } catch (_) {}
+        syncViewButtons();
+        if (currentCatalog) renderSections(currentCatalog);
+      });
+    }
+    if (cardsBtn) {
+      cardsBtn.addEventListener('click', () => {
+        viewMode = 'cards';
+        try { localStorage.setItem(VIEW_MODE_KEY, viewMode); } catch (_) {}
+        syncViewButtons();
+        if (currentCatalog) renderSections(currentCatalog);
+      });
+    }
 
     const searchInput = document.getElementById('search-input');
     if (searchInput) {

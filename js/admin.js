@@ -91,55 +91,31 @@
 
   function renderTree() {
     renderAdminStats();
-    const tree = document.getElementById('admin-tree');
-    const siteBtn = document.getElementById('btn-open-site-settings');
-    if (siteBtn) {
-      siteBtn.className = `admin-item-btn ${activeMode === 'site' ? 'active' : ''}`;
-    }
-    if (!tree || !catalog) return;
+    const tabsEl = document.getElementById('admin-tabs');
+    if (!tabsEl || !catalog) return;
 
-    tree.innerHTML = (catalog.sections || [])
-      .map((sec) => {
-        const isSecActive = activeMode === 'section' && activeSectionId === sec.id;
-        const itemsHtml = (sec.items || [])
-          .map((it) => {
-            const isActive = activeMode === 'item' && activeSectionId === sec.id && activeItemId === it.id;
-            const dot = it.status === 'published' ? '🟢' : it.status === 'hidden' ? '⚫' : '🟡';
-            return `
-              <button type="button" class="admin-item-btn ${isActive ? 'active' : ''}" data-item-id="${escapeHtml(it.id)}" data-sec-id="${escapeHtml(sec.id)}" style="padding-left:20px;font-size:0.81rem;">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${dot} #${escapeHtml(it.sno)} ${escapeHtml(it.title)}</span>
-              </button>
-            `;
-          })
-          .join('');
-
-        return `
-          <div style="margin-bottom:10px;">
-            <button type="button" class="admin-item-btn ${isSecActive ? 'active' : ''}" data-edit-sec="${escapeHtml(sec.id)}" style="font-weight:700;color:var(--accent-blue);">
-              <span>📁 ${escapeHtml(sec.shortTitle || sec.title)}</span>
-              <span style="font-size:0.75rem;">${(sec.items || []).length}</span>
-            </button>
-            ${itemsHtml}
-          </div>
-        `;
+    const tabs = [
+      `<button type="button" class="admin-tab-btn ${activeMode === 'site' ? 'active' : ''}" data-tab-site="1">⚙️ Site &amp; Hero</button>`,
+      ...(catalog.sections || []).map((sec) => {
+        const isAct = (activeMode === 'section' || activeMode === 'item') && activeSectionId === sec.id;
+        return `<button type="button" class="admin-tab-btn ${isAct ? 'active' : ''}" data-tab-sec="${escapeHtml(sec.id)}">${escapeHtml(sec.shortTitle || sec.title)} (${(sec.items || []).length})</button>`;
       })
-      .join('');
+    ];
+    tabsEl.innerHTML = tabs.join('');
 
-    tree.querySelectorAll('[data-edit-sec]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeMode = 'section';
-        activeSectionId = btn.dataset.editSec;
-        activeItemId = null;
-        renderTree();
-        renderEditor();
-      });
+    tabsEl.querySelector('[data-tab-site]')?.addEventListener('click', () => {
+      activeMode = 'site';
+      activeSectionId = null;
+      activeItemId = null;
+      renderTree();
+      renderEditor();
     });
 
-    tree.querySelectorAll('[data-item-id]').forEach((btn) => {
+    tabsEl.querySelectorAll('[data-tab-sec]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeMode = 'item';
-        activeSectionId = btn.dataset.secId;
-        activeItemId = btn.dataset.itemId;
+        activeMode = 'section';
+        activeSectionId = btn.dataset.tabSec;
+        activeItemId = null;
         renderTree();
         renderEditor();
       });
@@ -229,34 +205,137 @@
     if (!sec) return;
 
     if (activeMode === 'section') {
+      const rowsHtml = (sec.items || [])
+        .map((it, idx) => {
+          const stBadge =
+            it.status === 'published'
+              ? '<span class="status-badge status-published">Published</span>'
+              : it.status === 'hidden'
+                ? '<span class="status-badge" style="background:rgba(239,68,68,0.14);color:#FCA5A5;">Hidden</span>'
+                : '<span class="status-badge status-coming">Coming Soon</span>';
+          return `
+            <tr>
+              <td class="index-sno">#${escapeHtml(it.sno)}</td>
+              <td class="index-chapter">${escapeHtml(it.chapter || '')}</td>
+              <td>${escapeHtml(it.title || '')}</td>
+              <td>${stBadge}</td>
+              <td>
+                <div class="index-actions">
+                  <button type="button" class="btn-primary btn-sm" data-row-edit="${escapeHtml(it.id)}">Edit</button>
+                  <button type="button" class="btn-secondary btn-sm" data-row-toggle="${idx}">${it.status === 'published' ? 'Hide' : 'Publish'}</button>
+                  <button type="button" class="btn-secondary btn-sm" data-row-up="${idx}" title="Move Up">↑</button>
+                  <button type="button" class="btn-secondary btn-sm" data-row-down="${idx}" title="Move Down">↓</button>
+                  <button type="button" class="btn-secondary btn-sm" data-row-del="${idx}" style="color:#FCA5A5;" title="Delete">🗑</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
       pane.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
-          <h2 style="margin:0;">Section: ${escapeHtml(sec.title)}</h2>
-          <button id="btn-add-item" type="button" class="btn-primary btn-sm">+ Add New Page / Item</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <h2 style="margin:0;">${escapeHtml(sec.title)}</h2>
+          <button id="btn-add-item" type="button" class="btn-primary btn-sm">+ Add New Page / Chapter</button>
         </div>
-        <div class="two-col">
-          <div class="field-group">
-            <label class="field-label">Section Title</label>
-            <input id="ed-sec-title" class="field-input" value="${escapeHtml(sec.title || '')}">
+
+        <div class="index-table-wrap" style="margin-bottom:22px;">
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th>S.No.</th>
+                <th>Chapter / Unit</th>
+                <th>Resource Title</th>
+                <th>Status</th>
+                <th style="text-align:right;">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No items yet. Click + Add New Page / Chapter.</td></tr>'}</tbody>
+          </table>
+        </div>
+
+        <details style="border:1px solid var(--border-soft);border-radius:14px;padding:14px 16px;background:var(--bg-glass);">
+          <summary style="cursor:pointer;font-weight:700;color:var(--accent-blue);">Section Settings (Title, Description &amp; Visibility)</summary>
+          <div class="two-col" style="margin-top:14px;">
+            <div class="field-group">
+              <label class="field-label">Section Title</label>
+              <input id="ed-sec-title" class="field-input" value="${escapeHtml(sec.title || '')}">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Short Nav/Pill Label</label>
+              <input id="ed-sec-short" class="field-input" value="${escapeHtml(sec.shortTitle || '')}">
+            </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Short Nav/Pill Label</label>
-            <input id="ed-sec-short" class="field-input" value="${escapeHtml(sec.shortTitle || '')}">
+            <label class="field-label">Section Description</label>
+            <textarea id="ed-sec-desc" class="field-textarea" style="min-height:70px;">${escapeHtml(sec.description || '')}</textarea>
           </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Section Description</label>
-          <textarea id="ed-sec-desc" class="field-textarea">${escapeHtml(sec.description || '')}</textarea>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Section Visibility</label>
-          <select id="ed-sec-vis" class="field-select">
-            <option value="true" ${sec.visible !== false ? 'selected' : ''}>Visible on User Portal</option>
-            <option value="false" ${sec.visible === false ? 'selected' : ''}>Hidden</option>
-          </select>
-        </div>
-        <button id="btn-apply-sec" type="button" class="btn-primary">Apply Section Changes & Publish Live</button>
+          <div class="field-group">
+            <label class="field-label">Section Visibility</label>
+            <select id="ed-sec-vis" class="field-select">
+              <option value="true" ${sec.visible !== false ? 'selected' : ''}>Visible on User Portal</option>
+              <option value="false" ${sec.visible === false ? 'selected' : ''}>Hidden</option>
+            </select>
+          </div>
+          <button id="btn-apply-sec" type="button" class="btn-primary btn-sm">Apply Section Settings &amp; Publish Live</button>
+        </details>
       `;
+
+      pane.querySelectorAll('[data-row-edit]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeMode = 'item';
+          activeItemId = b.dataset.rowEdit;
+          renderTree();
+          renderEditor();
+        });
+      });
+
+      pane.querySelectorAll('[data-row-toggle]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = parseInt(b.dataset.rowToggle, 10);
+          const item = sec.items[i];
+          if (item) {
+            item.status = item.status === 'published' ? 'hidden' : 'published';
+            renderTree();
+            renderEditor();
+            publishCatalog();
+          }
+        });
+      });
+
+      pane.querySelectorAll('[data-row-up]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = parseInt(b.dataset.rowUp, 10);
+          if (i > 0) {
+            [sec.items[i - 1], sec.items[i]] = [sec.items[i], sec.items[i - 1]];
+            renderTree();
+            renderEditor();
+            publishCatalog();
+          }
+        });
+      });
+
+      pane.querySelectorAll('[data-row-down]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = parseInt(b.dataset.rowDown, 10);
+          if (i < sec.items.length - 1) {
+            [sec.items[i + 1], sec.items[i]] = [sec.items[i], sec.items[i + 1]];
+            renderTree();
+            renderEditor();
+            publishCatalog();
+          }
+        });
+      });
+
+      pane.querySelectorAll('[data-row-del]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = parseInt(b.dataset.rowDel, 10);
+          sec.items.splice(i, 1);
+          renderTree();
+          renderEditor();
+          publishCatalog();
+        });
+      });
 
       document.getElementById('btn-apply-sec').addEventListener('click', () => {
         sec.title = document.getElementById('ed-sec-title').value.trim();
@@ -296,7 +375,10 @@
 
     pane.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <h2 style="margin:0;">Edit Resource: #${escapeHtml(it.sno)}</h2>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button id="btn-back-to-sec" type="button" class="btn-secondary btn-sm">← Back to ${escapeHtml(sec.shortTitle || sec.title)}</button>
+          <h2 style="margin:0;">Edit Resource: #${escapeHtml(it.sno)}</h2>
+        </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="btn-move-up" type="button" class="btn-secondary btn-sm" title="Move Up">↑</button>
           <button id="btn-move-down" type="button" class="btn-secondary btn-sm" title="Move Down">↓</button>
@@ -367,6 +449,13 @@
         <a href="../viewer.html?id=${encodeURIComponent(it.id)}" target="_blank" class="btn-secondary">Preview in Viewer ↗</a>
       </div>
     `;
+
+    document.getElementById('btn-back-to-sec').addEventListener('click', () => {
+      activeMode = 'section';
+      activeItemId = null;
+      renderTree();
+      renderEditor();
+    });
 
     document.getElementById('ed-pdf-upload').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
