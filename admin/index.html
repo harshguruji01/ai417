@@ -185,9 +185,21 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button id="btn-save-publish" type="button" class="btn-primary">💾 Save & Publish Live</button>
-          <button id="btn-export-json" type="button" class="btn-secondary">⬇ Export catalog.json</button>
-          <button id="btn-reset-default" type="button" class="btn-secondary">↺ Reset Defaults</button>
+          <button id="btn-add-section" type="button" class="btn-secondary">+ Add Section</button>
+          <button id="btn-export-json" type="button" class="btn-secondary">⬇ Export JSON</button>
+          <label class="btn-secondary" style="cursor:pointer;">
+            ⬆ Import JSON
+            <input id="input-import-json" type="file" accept=".json,application/json" style="display:none;">
+          </label>
+          <button id="btn-reset-default" type="button" class="btn-secondary">↺ Reset</button>
         </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:16px;">
+        <div class="stat-box"><div id="adm-stat-sections" class="stat-value">0</div><div class="stat-label">Sections</div></div>
+        <div class="stat-box"><div id="adm-stat-pub" class="stat-value">0</div><div class="stat-label">Published</div></div>
+        <div class="stat-box"><div id="adm-stat-soon" class="stat-value">0</div><div class="stat-label">Coming Soon</div></div>
+        <div class="stat-box"><div id="adm-stat-hidden" class="stat-value">0</div><div class="stat-label">Hidden</div></div>
       </div>
 
       <div id="admin-status-banner" class="toast-banner"></div>

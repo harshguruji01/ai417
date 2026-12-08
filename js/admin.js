@@ -71,7 +71,26 @@
     renderEditor();
   }
 
+  function renderAdminStats() {
+    if (!catalog) return;
+    const secs = catalog.sections || [];
+    let pub = 0, soon = 0, hid = 0;
+    secs.forEach((s) => {
+      (s.items || []).forEach((it) => {
+        if (it.status === 'published') pub++;
+        else if (it.status === 'hidden') hid++;
+        else soon++;
+      });
+    });
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('adm-stat-sections', secs.length);
+    set('adm-stat-pub', pub);
+    set('adm-stat-soon', soon);
+    set('adm-stat-hidden', hid);
+  }
+
   function renderTree() {
+    renderAdminStats();
     const tree = document.getElementById('admin-tree');
     const siteBtn = document.getElementById('btn-open-site-settings');
     if (siteBtn) {
@@ -276,9 +295,14 @@
     if (!it) return;
 
     pane.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <h2 style="margin:0;">Edit Resource: #${escapeHtml(it.sno)}</h2>
-        <button id="btn-delete-item" type="button" class="btn-secondary btn-sm" style="color:#FCA5A5;">🗑 Delete Item</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btn-move-up" type="button" class="btn-secondary btn-sm" title="Move Up">↑</button>
+          <button id="btn-move-down" type="button" class="btn-secondary btn-sm" title="Move Down">↓</button>
+          <button id="btn-dup-item" type="button" class="btn-secondary btn-sm" title="Duplicate">⧉ Duplicate</button>
+          <button id="btn-delete-item" type="button" class="btn-secondary btn-sm" style="color:#FCA5A5;">🗑 Delete</button>
+        </div>
       </div>
       <div class="two-col">
         <div class="field-group">
@@ -327,11 +351,53 @@
         <label class="field-label">Custom Page / Study Notes HTML (Optional — shown inside Viewer)</label>
         <textarea id="ed-it-html" class="field-textarea" placeholder="<p>Add notes, questions, or updates here...</p>">${escapeHtml(it.customHtml || '')}</textarea>
       </div>
+      <div class="field-group">
+        <label class="field-label">Live Rich-HTML Preview</label>
+        <div id="ed-html-preview" style="padding:14px;border-radius:12px;border:1px dashed var(--border-soft);background:var(--bg-glass);min-height:48px;">${it.customHtml || '<span style="color:var(--text-muted);font-size:0.84rem;">No custom HTML content yet.</span>'}</div>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="btn-apply-item" type="button" class="btn-primary">💾 Save Page & Publish Live</button>
         <a href="../viewer.html?id=${encodeURIComponent(it.id)}" target="_blank" class="btn-secondary">Preview in Viewer ↗</a>
       </div>
     `;
+
+    document.getElementById('ed-it-html').addEventListener('input', (e) => {
+      const prevEl = document.getElementById('ed-html-preview');
+      if (prevEl) {
+        prevEl.innerHTML = e.target.value || '<span style="color:var(--text-muted);font-size:0.84rem;">No custom HTML content yet.</span>';
+      }
+    });
+
+    document.getElementById('btn-move-up').addEventListener('click', () => {
+      if (itIdx > 0) {
+        const tmp = sec.items[itIdx - 1];
+        sec.items[itIdx - 1] = sec.items[itIdx];
+        sec.items[itIdx] = tmp;
+        renderTree();
+        renderEditor();
+      }
+    });
+
+    document.getElementById('btn-move-down').addEventListener('click', () => {
+      if (itIdx < sec.items.length - 1) {
+        const tmp = sec.items[itIdx + 1];
+        sec.items[itIdx + 1] = sec.items[itIdx];
+        sec.items[itIdx] = tmp;
+        renderTree();
+        renderEditor();
+      }
+    });
+
+    document.getElementById('btn-dup-item').addEventListener('click', () => {
+      const clone = JSON.parse(JSON.stringify(it));
+      clone.id = `${sec.id}-${Date.now().toString(36)}`;
+      clone.sno = sec.items.length + 1;
+      clone.title = `${it.title} (Copy)`;
+      sec.items.push(clone);
+      activeItemId = clone.id;
+      renderTree();
+      renderEditor();
+    });
 
     document.getElementById('btn-apply-item').addEventListener('click', () => {
       it.sno = parseInt(document.getElementById('ed-it-sno').value, 10) || it.sno;
@@ -425,6 +491,42 @@
     });
 
     document.getElementById('btn-save-publish')?.addEventListener('click', publishCatalog);
+
+    document.getElementById('btn-add-section')?.addEventListener('click', () => {
+      if (!catalog) return;
+      const num = (catalog.sections || []).length + 1;
+      const newSec = {
+        id: `section-${Date.now().toString(36)}`,
+        title: `New Section ${num}`,
+        shortTitle: `Section ${num}`,
+        description: 'Custom section added from Admin Portal.',
+        icon: 'layers',
+        visible: true,
+        items: []
+      };
+      catalog.sections.push(newSec);
+      activeMode = 'section';
+      activeSectionId = newSec.id;
+      activeItemId = null;
+      renderTree();
+      renderEditor();
+    });
+
+    document.getElementById('input-import-json')?.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || !Array.isArray(parsed.sections)) throw new Error('Invalid catalog.json');
+        catalog = parsed;
+        renderTree();
+        renderEditor();
+        await publishCatalog();
+      } catch (err) {
+        showBanner('admin-status-banner', 'err', 'Import failed: ' + err.message);
+      }
+      e.target.value = '';
+    });
 
     document.getElementById('btn-export-json')?.addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
