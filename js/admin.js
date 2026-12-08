@@ -1,0 +1,436 @@
+(function () {
+  const SALT = 'ai417-webguruji-salt-2026:';
+  const EXPECTED_USER = 'csdubey';
+  const EXPECTED_HASH = 'd23494f36760a136ca424e9db76ea94c5eb5492ca23d185a1fab99abc2fd9de9';
+  const SESSION_KEY = 'ai417_admin_session_v1';
+  const THEME_KEY = 'ai417_theme';
+
+  let catalog = null;
+  let activeMode = 'site'; // 'site' | 'section' | 'item'
+  let activeSectionId = null;
+  let activeItemId = null;
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  async function sha256Hex(input) {
+    const enc = new TextEncoder().encode(input);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY) || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.innerHTML = saved === 'dark' ? '☀️' : '🌙';
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+        btn.innerHTML = next === 'dark' ? '☀️' : '🌙';
+      });
+    }
+  }
+
+  function showBanner(id, type, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = `toast-banner ${type}`;
+    el.textContent = text;
+  }
+
+  function getAuthSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.username === EXPECTED_USER && parsed.hash === EXPECTED_HASH) {
+        return parsed;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function unlockDashboard() {
+    document.getElementById('admin-login-view').style.display = 'none';
+    document.getElementById('admin-dashboard-view').style.display = 'block';
+    document.getElementById('admin-logout-btn').style.display = 'inline-flex';
+    catalog = await window.AI417Sync.loadCatalog();
+    renderTree();
+    renderEditor();
+  }
+
+  function renderTree() {
+    const tree = document.getElementById('admin-tree');
+    const siteBtn = document.getElementById('btn-open-site-settings');
+    if (siteBtn) {
+      siteBtn.className = `admin-item-btn ${activeMode === 'site' ? 'active' : ''}`;
+    }
+    if (!tree || !catalog) return;
+
+    tree.innerHTML = (catalog.sections || [])
+      .map((sec) => {
+        const isSecActive = activeMode === 'section' && activeSectionId === sec.id;
+        const itemsHtml = (sec.items || [])
+          .map((it) => {
+            const isActive = activeMode === 'item' && activeSectionId === sec.id && activeItemId === it.id;
+            const dot = it.status === 'published' ? '🟢' : it.status === 'hidden' ? '⚫' : '🟡';
+            return `
+              <button type="button" class="admin-item-btn ${isActive ? 'active' : ''}" data-item-id="${escapeHtml(it.id)}" data-sec-id="${escapeHtml(sec.id)}" style="padding-left:20px;font-size:0.81rem;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${dot} #${escapeHtml(it.sno)} ${escapeHtml(it.title)}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div style="margin-bottom:10px;">
+            <button type="button" class="admin-item-btn ${isSecActive ? 'active' : ''}" data-edit-sec="${escapeHtml(sec.id)}" style="font-weight:700;color:var(--accent-blue);">
+              <span>📁 ${escapeHtml(sec.shortTitle || sec.title)}</span>
+              <span style="font-size:0.75rem;">${(sec.items || []).length}</span>
+            </button>
+            ${itemsHtml}
+          </div>
+        `;
+      })
+      .join('');
+
+    tree.querySelectorAll('[data-edit-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMode = 'section';
+        activeSectionId = btn.dataset.editSec;
+        activeItemId = null;
+        renderTree();
+        renderEditor();
+      });
+    });
+
+    tree.querySelectorAll('[data-item-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMode = 'item';
+        activeSectionId = btn.dataset.secId;
+        activeItemId = btn.dataset.itemId;
+        renderTree();
+        renderEditor();
+      });
+    });
+  }
+
+  function renderEditor() {
+    const pane = document.getElementById('admin-editor-pane');
+    if (!pane || !catalog) return;
+
+    if (activeMode === 'site') {
+      const s = catalog.site || {};
+      pane.innerHTML = `
+        <h2 style="margin:0 0 16px;">Site & Hero Configuration</h2>
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label">Brand Name</label>
+            <input id="ed-brand" class="field-input" value="${escapeHtml(s.brand || '')}">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Hero Badge</label>
+            <input id="ed-badge" class="field-input" value="${escapeHtml(s.badge || '')}">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Main Hero Title</label>
+          <input id="ed-title" class="field-input" value="${escapeHtml(s.title || '')}">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Hero Subtitle</label>
+          <textarea id="ed-subtitle" class="field-textarea">${escapeHtml(s.subtitle || '')}</textarea>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label">Academic Session</label>
+            <input id="ed-session" class="field-input" value="${escapeHtml(s.session || '')}">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Show Top Announcement Bar</label>
+            <select id="ed-show-ann" class="field-select">
+              <option value="true" ${s.showAnnouncement !== false ? 'selected' : ''}>Visible</option>
+              <option value="false" ${s.showAnnouncement === false ? 'selected' : ''}>Hidden</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Announcement Banner Text</label>
+          <input id="ed-ann" class="field-input" value="${escapeHtml(s.announcement || '')}">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Footer Text</label>
+          <input id="ed-footer" class="field-input" value="${escapeHtml(s.footerText || '')}">
+        </div>
+        <button id="btn-apply-site" type="button" class="btn-primary">Apply Site Changes & Publish Live</button>
+      `;
+
+      document.getElementById('btn-apply-site').addEventListener('click', () => {
+        catalog.site.brand = document.getElementById('ed-brand').value.trim();
+        catalog.site.badge = document.getElementById('ed-badge').value.trim();
+        catalog.site.title = document.getElementById('ed-title').value.trim();
+        catalog.site.subtitle = document.getElementById('ed-subtitle').value.trim();
+        catalog.site.session = document.getElementById('ed-session').value.trim();
+        catalog.site.showAnnouncement = document.getElementById('ed-show-ann').value === 'true';
+        catalog.site.announcement = document.getElementById('ed-ann').value.trim();
+        catalog.site.footerText = document.getElementById('ed-footer').value.trim();
+        publishCatalog();
+      });
+      return;
+    }
+
+    const sec = (catalog.sections || []).find((x) => x.id === activeSectionId);
+    if (!sec) return;
+
+    if (activeMode === 'section') {
+      pane.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+          <h2 style="margin:0;">Section: ${escapeHtml(sec.title)}</h2>
+          <button id="btn-add-item" type="button" class="btn-primary btn-sm">+ Add New Page / Item</button>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label">Section Title</label>
+            <input id="ed-sec-title" class="field-input" value="${escapeHtml(sec.title || '')}">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Short Nav/Pill Label</label>
+            <input id="ed-sec-short" class="field-input" value="${escapeHtml(sec.shortTitle || '')}">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Section Description</label>
+          <textarea id="ed-sec-desc" class="field-textarea">${escapeHtml(sec.description || '')}</textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Section Visibility</label>
+          <select id="ed-sec-vis" class="field-select">
+            <option value="true" ${sec.visible !== false ? 'selected' : ''}>Visible on User Portal</option>
+            <option value="false" ${sec.visible === false ? 'selected' : ''}>Hidden</option>
+          </select>
+        </div>
+        <button id="btn-apply-sec" type="button" class="btn-primary">Apply Section Changes & Publish Live</button>
+      `;
+
+      document.getElementById('btn-apply-sec').addEventListener('click', () => {
+        sec.title = document.getElementById('ed-sec-title').value.trim();
+        sec.shortTitle = document.getElementById('ed-sec-short').value.trim();
+        sec.description = document.getElementById('ed-sec-desc').value.trim();
+        sec.visible = document.getElementById('ed-sec-vis').value === 'true';
+        renderTree();
+        publishCatalog();
+      });
+
+      document.getElementById('btn-add-item').addEventListener('click', () => {
+        const nextSno = (sec.items || []).length + 1;
+        const newId = `${sec.id}-${Date.now().toString(36)}`;
+        sec.items = sec.items || [];
+        sec.items.push({
+          id: newId,
+          sno: nextSno,
+          chapter: `New Chapter ${nextSno}`,
+          title: `New Resource ${nextSno}`,
+          description: 'Created from Admin Portal.',
+          file: '',
+          fileType: 'page',
+          status: 'published',
+          customHtml: '<h3>New Resource Content</h3><p>Edit this HTML content anytime in Admin.</p>'
+        });
+        activeMode = 'item';
+        activeItemId = newId;
+        renderTree();
+        renderEditor();
+      });
+      return;
+    }
+
+    const itIdx = (sec.items || []).findIndex((x) => x.id === activeItemId);
+    const it = itIdx >= 0 ? sec.items[itIdx] : null;
+    if (!it) return;
+
+    pane.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+        <h2 style="margin:0;">Edit Resource: #${escapeHtml(it.sno)}</h2>
+        <button id="btn-delete-item" type="button" class="btn-secondary btn-sm" style="color:#FCA5A5;">🗑 Delete Item</button>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">Serial No. (S.No.)</label>
+          <input id="ed-it-sno" type="number" class="field-input" value="${escapeHtml(it.sno)}">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Status</label>
+          <select id="ed-it-status" class="field-select">
+            <option value="published" ${it.status === 'published' ? 'selected' : ''}>Published (Visible & Openable)</option>
+            <option value="coming_soon" ${it.status === 'coming_soon' ? 'selected' : ''}>Coming Soon</option>
+            <option value="hidden" ${it.status === 'hidden' ? 'selected' : ''}>Hidden</option>
+          </select>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">Chapter / Unit Name</label>
+          <input id="ed-it-chapter" class="field-input" value="${escapeHtml(it.chapter || '')}">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Resource Title</label>
+          <input id="ed-it-title" class="field-input" value="${escapeHtml(it.title || '')}">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Description</label>
+        <input id="ed-it-desc" class="field-input" value="${escapeHtml(it.description || '')}">
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">PDF / Document Path or URL</label>
+          <input id="ed-it-file" class="field-input" placeholder="docs/example.pdf or https://..." value="${escapeHtml(it.file || '')}">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Resource Type</label>
+          <select id="ed-it-type" class="field-select">
+            <option value="pdf" ${it.fileType === 'pdf' ? 'selected' : ''}>PDF Document</option>
+            <option value="page" ${it.fileType === 'page' ? 'selected' : ''}>Custom Page / Notes HTML</option>
+            <option value="project-pack" ${it.fileType === 'project-pack' ? 'selected' : ''}>Project DOCX Pack</option>
+            <option value="empty" ${it.fileType === 'empty' ? 'selected' : ''}>Placeholder</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Custom Page / Study Notes HTML (Optional — shown inside Viewer)</label>
+        <textarea id="ed-it-html" class="field-textarea" placeholder="<p>Add notes, questions, or updates here...</p>">${escapeHtml(it.customHtml || '')}</textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btn-apply-item" type="button" class="btn-primary">💾 Save Page & Publish Live</button>
+        <a href="../viewer.html?id=${encodeURIComponent(it.id)}" target="_blank" class="btn-secondary">Preview in Viewer ↗</a>
+      </div>
+    `;
+
+    document.getElementById('btn-apply-item').addEventListener('click', () => {
+      it.sno = parseInt(document.getElementById('ed-it-sno').value, 10) || it.sno;
+      it.status = document.getElementById('ed-it-status').value;
+      it.chapter = document.getElementById('ed-it-chapter').value.trim();
+      it.title = document.getElementById('ed-it-title').value.trim();
+      it.description = document.getElementById('ed-it-desc').value.trim();
+      it.file = document.getElementById('ed-it-file').value.trim();
+      it.fileType = document.getElementById('ed-it-type').value;
+      it.customHtml = document.getElementById('ed-it-html').value;
+      renderTree();
+      publishCatalog();
+    });
+
+    document.getElementById('btn-delete-item').addEventListener('click', () => {
+      sec.items.splice(itIdx, 1);
+      activeMode = 'section';
+      activeItemId = null;
+      renderTree();
+      renderEditor();
+      publishCatalog();
+    });
+  }
+
+  async function publishCatalog() {
+    if (!catalog) return;
+    window.AI417Sync.broadcastLocalUpdate(catalog);
+
+    const auth = getAuthSession();
+    const sb = window.AI417Sync.getSupabase();
+    if (sb && auth) {
+      try {
+        const { error } = await sb.rpc('save_ai417_portal_state', {
+          p_username: auth.username,
+          p_password_hash: auth.hash,
+          p_payload: catalog
+        });
+        if (error) throw error;
+        showBanner('admin-status-banner', 'ok', 'Published live to Supabase + all connected user pages!');
+        return;
+      } catch (err) {
+        console.warn('Supabase RPC notice:', err);
+        showBanner('admin-status-banner', 'ok', 'Saved locally & synced to open tabs (Supabase RPC fallback).');
+        return;
+      }
+    }
+    showBanner('admin-status-banner', 'ok', 'Saved & synced to user pages!');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+
+    const pwInput = document.getElementById('admin-password');
+    const pwToggle = document.getElementById('toggle-pw-btn');
+    if (pwInput && pwToggle) {
+      pwToggle.addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        pwToggle.textContent = isPw ? 'Hide' : 'Show';
+      });
+    }
+
+    const loginForm = document.getElementById('admin-login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = (document.getElementById('admin-username').value || '').trim().toLowerCase();
+        const pass = document.getElementById('admin-password').value || '';
+        const hash = await sha256Hex(SALT + pass);
+
+        if (user === EXPECTED_USER && hash === EXPECTED_HASH) {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username: user, hash }));
+          await unlockDashboard();
+        } else {
+          showBanner('login-alert', 'err', 'Invalid username or password. Please try again.');
+        }
+      });
+    }
+
+    document.getElementById('admin-logout-btn')?.addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      window.location.reload();
+    });
+
+    document.getElementById('btn-open-site-settings')?.addEventListener('click', () => {
+      activeMode = 'site';
+      activeSectionId = null;
+      activeItemId = null;
+      renderTree();
+      renderEditor();
+    });
+
+    document.getElementById('btn-save-publish')?.addEventListener('click', publishCatalog);
+
+    document.getElementById('btn-export-json')?.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'catalog.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-reset-default')?.addEventListener('click', async () => {
+      localStorage.removeItem(window.AI417Sync.OVERRIDE_KEY);
+      catalog = await window.AI417Sync.fetchBaseCatalog();
+      renderTree();
+      renderEditor();
+      await publishCatalog();
+    });
+
+    if (getAuthSession()) {
+      unlockDashboard();
+    }
+  });
+})();

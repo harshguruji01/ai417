@@ -1,0 +1,705 @@
+{
+  "version": "1.0.0",
+  "site": {
+    "brand": "AI 417 Official",
+    "org": "HarshGuruJi",
+    "badge": "CBSE CLASS X • SUBJECT CODE 417",
+    "title": "Artificial Intelligence (417) Official Portal",
+    "subtitle": "Complete Class X Annual Examination 2026-27 hub — Chapter-wise MCQs, Class Notes, NCERT Solutions, Pre-Board Blueprint, Revision Sheets, AI Project Files & 10 Practice Sets.",
+    "session": "2026-27",
+    "showAnnouncement": true,
+    "announcement": "Annual Examination 2026-27 Resources Live: All 10 Practice Sets, Class Notes, NCERT Solutions, Blueprint & AI Project Files are now available directly on ai417.webguruji.online.",
+    "footerText": "Official Class X Artificial Intelligence (417) Portal • Powered by HarshGuruJi",
+    "supportUrl": "https://donate.webguruji.online"
+  },
+  "sections": [
+    {
+      "id": "mcqs",
+      "title": "Multiple Choice Questions (MCQs)",
+      "shortTitle": "MCQs",
+      "description": "Chapter-wise objective question banks aligned with CBSE Class X AI (417) 2026-27 pattern.",
+      "icon": "check-circle",
+      "visible": true,
+      "items": [
+        {
+          "id": "mcq-1",
+          "sno": 1,
+          "chapter": "Communication Skills - II",
+          "title": "Communication Skills - II MCQs (2025-26)",
+          "description": "Complete MCQ bank for Employability Skills Unit 1.",
+          "file": "docs/Class-10-Communication-Skills-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-2",
+          "sno": 2,
+          "chapter": "Self-Management Skills - II",
+          "title": "Self-Management Skills - II MCQs (2025-26)",
+          "description": "Objective questions covering stress management, self-awareness & self-motivation.",
+          "file": "docs/Class-X-Self-Management-Skills-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-3",
+          "sno": 3,
+          "chapter": "ICT Skills - II",
+          "title": "ICT Skills - II MCQs (2025-26)",
+          "description": "Operating systems, file management & computer security MCQs.",
+          "file": "docs/CLASS-X-ICT-SKILLS-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-4",
+          "sno": 4,
+          "chapter": "Green Skills - II",
+          "title": "Green Skills - II MCQs",
+          "description": "Sustainable development & green economy objective questions (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-5",
+          "sno": 5,
+          "chapter": "Entrepreneurial Skills - II",
+          "title": "Entrepreneurial Skills - II MCQs",
+          "description": "Entrepreneurship qualities, myths & functions MCQs (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-6",
+          "sno": 6,
+          "chapter": "Revisiting AI Project Cycle & Ethical Frameworks for AI",
+          "title": "AI Project Cycle & Ethical Frameworks MCQs",
+          "description": "Problem scoping, 4Ws canvas, AI ethics & frameworks (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-7",
+          "sno": 7,
+          "chapter": "Advanced Concepts of Modeling in AI",
+          "title": "Advanced Concepts of Modeling in AI MCQs",
+          "description": "Rule-based vs learning-based models, neural networks & ML (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-8",
+          "sno": 8,
+          "chapter": "Evaluating Models",
+          "title": "Evaluating Models MCQs",
+          "description": "Confusion matrix, accuracy, precision, recall & F1 score (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-9",
+          "sno": 9,
+          "chapter": "Computer Vision",
+          "title": "Computer Vision MCQs",
+          "description": "Pixels, RGB, OpenCV basics & CNN features (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "mcq-10",
+          "sno": 10,
+          "chapter": "Natural Language Processing",
+          "title": "Natural Language Processing MCQs",
+          "description": "Text normalization, Bag of Words, TF-IDF & chatbots (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Class Notes (All 10 Chapters)",
+      "shortTitle": "Class Notes",
+      "description": "Complete official study notes covering all Employability Skills & Subject-Specific AI (417) chapters.",
+      "icon": "book-open",
+      "visible": true,
+      "items": [
+        {
+          "id": "note-1",
+          "sno": 1,
+          "chapter": "Communication Skills - II",
+          "title": "Communication Skills - II (Notes)",
+          "description": "Methods, communication cycle, barriers & 7Cs of effective communication.",
+          "file": "docs/communication-skills-notes-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-2",
+          "sno": 2,
+          "chapter": "Self-Management Skills - II",
+          "title": "Self-Management Skills - II (Notes)",
+          "description": "Stress management techniques, emotional intelligence & working independently.",
+          "file": "docs/SELF-MANAGEMENT-SKILLS-II.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-3",
+          "sno": 3,
+          "chapter": "ICT Skills - II",
+          "title": "ICT Skills - II (Complete Notes)",
+          "description": "Operating systems, GUI, file operations & basic computer care.",
+          "file": "docs/ICT-SKILLS--II-COMPLETE.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-4",
+          "sno": 4,
+          "chapter": "Green Skills - II",
+          "title": "Green Skills - II (New 2026)",
+          "description": "Sustainable development goals (SDGs) and responsible environmental habits.",
+          "file": "docs/GREEN-SKILLS-II-NEW.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-5",
+          "sno": 5,
+          "chapter": "Entrepreneurial Skills - II",
+          "title": "Entrepreneurial Skills - II (New Notes)",
+          "description": "Role of entrepreneurs in society, career choices & startup essentials.",
+          "file": "docs/Entrepreneurial-Skills-Complete-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-6",
+          "sno": 6,
+          "chapter": "Revisiting AI Project Cycle & Ethical Frameworks for AI",
+          "title": "Revisiting AI Project Cycle & Ethical Frameworks (Notes)",
+          "description": "Complete 6-stage AI Project Cycle & bioethics/sector-based AI ethical frameworks.",
+          "file": "docs/revisiting-ai-project-cycle-notes-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-7",
+          "sno": 7,
+          "chapter": "Advanced Concepts of Modeling in AI",
+          "title": "Advanced Concepts of Modeling in AI (Notes)",
+          "description": "Supervised, unsupervised, reinforcement learning & neural networks.",
+          "file": "docs/Advanced-Concept-of-Modelling-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-8",
+          "sno": 8,
+          "chapter": "Evaluating Models",
+          "title": "Evaluating Models (Notes)",
+          "description": "Train-test split, confusion matrix, precision, recall, accuracy & F1 score.",
+          "file": "docs/Evaluating-Models-Notes-AI-417.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-9",
+          "sno": 9,
+          "chapter": "Computer Vision",
+          "title": "Computer Vision (Notes)",
+          "description": "Image representation, grayscale vs RGB, convolution & CV applications.",
+          "file": "docs/COMPUTER-VISION.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "note-10",
+          "sno": 10,
+          "chapter": "Natural Language Processing",
+          "title": "Natural Language Processing (Notes)",
+          "description": "NLP applications, text normalization, tokenization, BoW & TF-IDF.",
+          "file": "docs/NLP-COMP.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        }
+      ]
+    },
+    {
+      "id": "ncert",
+      "title": "NCERT Solutions",
+      "shortTitle": "NCERT Solutions",
+      "description": "Step-by-step NCERT textbook exercise solutions for Class X AI (417).",
+      "icon": "file-text",
+      "visible": true,
+      "items": [
+        {
+          "id": "ncert-1",
+          "sno": 1,
+          "chapter": "Communication Skills - II",
+          "title": "Communication Skills - II (NCERT Solution)",
+          "description": "Full exercise answers for Unit 1.",
+          "file": "docs/Communication-Skills-Class-10-NCERT-SOLUTION.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-2",
+          "sno": 2,
+          "chapter": "Self-Management Skills - II",
+          "title": "Self-Management Skills - II (NCERT Solution)",
+          "description": "Full exercise answers for Unit 2.",
+          "file": "docs/SELF-MANAGEMENT-SKILLS-CLASS-10-NCERT-SOLUTION.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-3",
+          "sno": 3,
+          "chapter": "ICT Skills - II",
+          "title": "ICT Skills - II (NCERT Solution)",
+          "description": "Full exercise answers for Unit 3.",
+          "file": "docs/BASIC-ICT-SKILLS-CLASS-10-NCERT-SOLUTIONS.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-4",
+          "sno": 4,
+          "chapter": "Green Skills - II",
+          "title": "Green Skills - II (NCERT Solution)",
+          "description": "Solution slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-5",
+          "sno": 5,
+          "chapter": "Entrepreneurial Skills - II",
+          "title": "Entrepreneurial Skills - II (NCERT Solution)",
+          "description": "Solution slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-6",
+          "sno": 6,
+          "chapter": "Revisiting AI Project Cycle & Ethical Frameworks for AI",
+          "title": "Revisiting AI Project Cycle (NCERT Solution)",
+          "description": "NCERT Q&A for AI Project Cycle & Ethical Frameworks.",
+          "file": "docs/REVISITING-AI-PROJECT-CYCLE-NCERT-SOLUTION.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-7",
+          "sno": 7,
+          "chapter": "Advanced Concepts of Modeling in AI",
+          "title": "Advanced Concepts of Modeling in AI (NCERT Solution)",
+          "description": "NCERT Q&A for AI Modeling concepts.",
+          "file": "docs/ADVANCED-CONCEPTS-OF-MODELLING-IN-AI-NCERT-SOLUTION.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-8",
+          "sno": 8,
+          "chapter": "Evaluating Models",
+          "title": "Evaluating Models (NCERT Solution)",
+          "description": "NCERT Q&A & numericals for Evaluating Models.",
+          "file": "docs/EVALUATING-MODELS-NCERT-SOLUTION.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-9",
+          "sno": 9,
+          "chapter": "Computer Vision",
+          "title": "Computer Vision (NCERT Solution)",
+          "description": "Solution slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "ncert-10",
+          "sno": 10,
+          "chapter": "Natural Language Processing",
+          "title": "Natural Language Processing (NCERT Solution)",
+          "description": "Solution slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "title": "Pre-Board & Annual Blueprint",
+      "shortTitle": "Blue Print",
+      "description": "Official marks distribution and unit-wise weightage for Class X Pre-Board-I & Annual Exam 2026-27.",
+      "icon": "layers",
+      "visible": true,
+      "items": [
+        {
+          "id": "bp-1",
+          "sno": 1,
+          "chapter": "Exam Blueprint 2026-27",
+          "title": "AI Blue Print - Class X Pre Board-I Exam (2026-27)",
+          "description": "Section-wise & chapter-wise marks weightage blueprint.",
+          "file": "docs/BLUE-PRINT-PB-1-CLASS-X-2026-27.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "title": "Quick Revision Sheets",
+      "shortTitle": "Revision",
+      "description": "High-yield last-minute revision sheets for core Subject-Specific AI units.",
+      "icon": "zap",
+      "visible": true,
+      "items": [
+        {
+          "id": "rev-1",
+          "sno": 1,
+          "chapter": "Communication Skills - II",
+          "title": "Communication Skills - II Revision",
+          "description": "Revision slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "rev-2",
+          "sno": 2,
+          "chapter": "Self-Management Skills - II",
+          "title": "Self-Management Skills - II Revision",
+          "description": "Revision slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "rev-3",
+          "sno": 3,
+          "chapter": "ICT Skills - II",
+          "title": "ICT Skills - II Revision",
+          "description": "Revision slot (editable via Admin).",
+          "file": "",
+          "fileType": "empty",
+          "status": "coming_soon",
+          "customHtml": ""
+        },
+        {
+          "id": "rev-4",
+          "sno": 4,
+          "chapter": "Revisiting AI Project Cycle & Ethical Frameworks for AI",
+          "title": "Revisiting AI Project Cycle & Ethical Frameworks (Revision)",
+          "description": "Quick revision summary for AI Project Cycle & Ethics.",
+          "file": "docs/AI-PROJECT-1.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "rev-5",
+          "sno": 5,
+          "chapter": "Advanced Concepts of Modeling in AI",
+          "title": "Advanced Concepts of Modeling in AI (Revision)",
+          "description": "Quick revision sheet for AI Modeling.",
+          "file": "docs/ADVANCE-CONCEPT.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "rev-6",
+          "sno": 6,
+          "chapter": "Evaluating Models",
+          "title": "Evaluating Models (Revision)",
+          "description": "Quick revision formulas & confusion matrix guide.",
+          "file": "docs/EVALUATING.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "title": "AI Class X Project & Practicals",
+      "shortTitle": "Project",
+      "description": "Everything needed for your CBSE Class X AI Project submission — groups, demo file, 10 ready project templates, front page, activity dates & rubrics.",
+      "icon": "folder",
+      "visible": true,
+      "items": [
+        {
+          "id": "proj-1",
+          "sno": 1,
+          "chapter": "Project Group",
+          "title": "Project Group Allocation List",
+          "description": "Official student project group allocation document.",
+          "file": "docs/PROJECTGROUP-OK.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "proj-2",
+          "sno": 2,
+          "chapter": "Demo Project File",
+          "title": "Demo Project File (Sample Check)",
+          "description": "Reference sample project file showing formatting & structure.",
+          "file": "docs/DEMO-PROJECT-FILE-FOR-CHECK--.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "proj-3",
+          "sno": 3,
+          "chapter": "Project File Templates",
+          "title": "AI-X Project Files & Front Page (11 DOCX Templates)",
+          "description": "All 10 AI prediction project files + official Front Page template mirrored directly on ai417.webguruji.online.",
+          "file": "",
+          "fileType": "project-pack",
+          "status": "published",
+          "customHtml": "<p>Select and download any of the official Class X Artificial Intelligence (417) Project File templates and Front Page below:</p>",
+          "subFiles": [
+            {
+              "title": "FRONTPAGE AI-X 26 (Official Cover Page)",
+              "file": "docs/projects/FRONTPAGE-AI-X-26.docx"
+            },
+            {
+              "title": "1. Air Quality Prediction Model",
+              "file": "docs/projects/1.Air-Quality-Prediction-Model.docx"
+            },
+            {
+              "title": "2. Car Price Prediction System",
+              "file": "docs/projects/2.Car_Price_Pridiction-System.docx"
+            },
+            {
+              "title": "3. Electricity Consumption Prediction Model",
+              "file": "docs/projects/3.Electricity-Consumption-Prediction-Model.docx"
+            },
+            {
+              "title": "4. Health Risk Prediction Model",
+              "file": "docs/projects/4.Health-Risk-Prediction-Model.docx"
+            },
+            {
+              "title": "5. House Price Prediction",
+              "file": "docs/projects/5.House-Price-Prediction.docx"
+            },
+            {
+              "title": "6. Mobile Price Prediction Model",
+              "file": "docs/projects/6.Mobile-Price-Prediction-Model.docx"
+            },
+            {
+              "title": "7. Prediction of Student Exam Performance",
+              "file": "docs/projects/7.Prediction-of-Student-Exam-Performance.docx"
+            },
+            {
+              "title": "8. Salary Prediction Model",
+              "file": "docs/projects/8.Salary-Prediction-Model.docx"
+            },
+            {
+              "title": "9. Stress Level Prediction Model",
+              "file": "docs/projects/9.Stress-Level-Prediction-Model.docx"
+            },
+            {
+              "title": "10. Student Marks Prediction Model",
+              "file": "docs/projects/10.Student-Marks-Prediction-Model.docx"
+            }
+          ]
+        },
+        {
+          "id": "proj-4",
+          "sno": 4,
+          "chapter": "Activity Date",
+          "title": "Practical & Project Activity Schedule",
+          "description": "Official dates for AI practical & project submission.",
+          "file": "docs/ACTIVITY-DATE.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "proj-5",
+          "sno": 5,
+          "chapter": "Activity Rubrics",
+          "title": "Project Assessment Rubrics",
+          "description": "Evaluation criteria and marks breakdown for internal assessment.",
+          "file": "docs/RUBRICS.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        }
+      ]
+    },
+    {
+      "id": "practice-sets",
+      "title": "Practice Sets 2026-27 (New)",
+      "shortTitle": "Practice Sets",
+      "description": "10 full-length Practice Sets for CBSE Class X Artificial Intelligence (417) 2026-27 Annual Examination.",
+      "icon": "award",
+      "visible": true,
+      "items": [
+        {
+          "id": "ps-1",
+          "sno": 1,
+          "chapter": "Practice Set 1",
+          "title": "Practice Set - 1 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 1.",
+          "file": "docs/PRACTICE-SET-1-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-2",
+          "sno": 2,
+          "chapter": "Practice Set 2",
+          "title": "Practice Set - 2 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 2.",
+          "file": "docs/PRACTICE-SET-2-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-3",
+          "sno": 3,
+          "chapter": "Practice Set 3",
+          "title": "Practice Set - 3 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 3.",
+          "file": "docs/PRACTICE-SET-3-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-4",
+          "sno": 4,
+          "chapter": "Practice Set 4",
+          "title": "Practice Set - 4 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 4.",
+          "file": "docs/PRACTICE-SET-4-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-5",
+          "sno": 5,
+          "chapter": "Practice Set 5",
+          "title": "Practice Set - 5 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 5.",
+          "file": "docs/PRACTICE-SET-5-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-6",
+          "sno": 6,
+          "chapter": "Practice Set 6",
+          "title": "Practice Set - 6 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 6.",
+          "file": "docs/PRACTICE-SET-6-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-7",
+          "sno": 7,
+          "chapter": "Practice Set 7",
+          "title": "Practice Set - 7 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 7.",
+          "file": "docs/PRACTICE-SET-7-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-8",
+          "sno": 8,
+          "chapter": "Practice Set 8",
+          "title": "Practice Set - 8 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 8.",
+          "file": "docs/PRACTICE-SET-8-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-9",
+          "sno": 9,
+          "chapter": "Practice Set 9",
+          "title": "Practice Set - 9 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 9.",
+          "file": "docs/PRACTICE-SET-9-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        },
+        {
+          "id": "ps-10",
+          "sno": 10,
+          "chapter": "Practice Set 10",
+          "title": "Practice Set - 10 (Class X 2026-27)",
+          "description": "Full sample paper Practice Set 10.",
+          "file": "docs/PRACTICE-SET-10-X.pdf",
+          "fileType": "pdf",
+          "status": "published",
+          "customHtml": ""
+        }
+      ]
+    }
+  ]
+}

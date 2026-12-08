@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Control Center — AI (417) Official Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .admin-login-wrap {
+      min-height: calc(100vh - 140px);
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+    .admin-login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .field-group { margin-bottom: 16px; }
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--accent-purple);
+    }
+    .field-textarea { min-height: 120px; resize: vertical; }
+    .password-row { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      padding: 26px 0 60px;
+    }
+    .admin-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .toast-banner.ok {
+      display: block;
+      background: rgba(23, 201, 139, 0.14);
+      border: 1px solid rgba(23, 201, 139, 0.4);
+      color: var(--accent-green);
+    }
+    .toast-banner.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+    }
+    .admin-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .admin-item-btn:hover { background: var(--bg-glass); color: var(--text-main); }
+    .admin-item-btn.active {
+      background: rgba(119, 91, 255, 0.18);
+      border-color: var(--border-accent);
+      color: var(--text-main);
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 960px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          AI 417 Admin
+          <span class="brand-sub">ai417.webguruji.online/admin/</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☀️</button>
+        <a href="../" target="_blank" class="btn-secondary">View User Portal ↗</a>
+        <button id="admin-logout-btn" class="btn-secondary" type="button" style="display:none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login Screen -->
+    <section id="admin-login-view" class="admin-login-wrap">
+      <div class="admin-login-card">
+        <div class="hero-badge" style="margin-bottom:12px;">SECURE ADMIN GATE</div>
+        <h1 style="margin:0 0 6px;font-size:1.55rem;">Admin Sign In</h1>
+        <p style="margin:0 0 22px;color:var(--text-secondary);font-size:0.9rem;">
+          Sign in with your administrator credentials to manage pages, chapters, notes, and live announcements.
+        </p>
+
+        <div id="login-alert" class="toast-banner"></div>
+
+        <form id="admin-login-form" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="admin-username">Username</label>
+            <input id="admin-username" class="field-input" type="text" placeholder="Enter admin username" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="admin-password">Password</label>
+            <div class="password-row">
+              <input id="admin-password" class="field-input" type="password" placeholder="Enter admin password" required>
+              <button id="toggle-pw-btn" class="pw-toggle" type="button">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:6px;">Unlock Admin Control →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard-view" style="display:none;">
+      <div class="toolbar" style="margin-top:24px;margin-bottom:12px;">
+        <div>
+          <h1 style="margin:0;font-size:1.55rem;">Portal Control Center</h1>
+          <p style="margin:2px 0 0;color:var(--text-secondary);font-size:0.88rem;">
+            Changes saved here automatically sync to all live user pages.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button id="btn-save-publish" type="button" class="btn-primary">💾 Save & Publish Live</button>
+          <button id="btn-export-json" type="button" class="btn-secondary">⬇ Export catalog.json</button>
+          <button id="btn-reset-default" type="button" class="btn-secondary">↺ Reset Defaults</button>
+        </div>
+      </div>
+
+      <div id="admin-status-banner" class="toast-banner"></div>
+
+      <div class="admin-shell">
+        <!-- Left Sidebar: Site Settings + Sections & Items -->
+        <aside class="admin-panel" style="height:fit-content;">
+          <button id="btn-open-site-settings" type="button" class="admin-item-btn active">
+            <span>⚙️ Site & Hero Settings</span>
+          </button>
+
+          <div style="margin:14px 0 8px;font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">
+            Sections & Pages
+          </div>
+          <div id="admin-tree"></div>
+        </aside>
+
+        <!-- Right Editor Area -->
+        <div class="admin-panel" id="admin-editor-pane">
+          <p style="margin:0;color:var(--text-secondary);">Loading editor...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/supabase-sync.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
