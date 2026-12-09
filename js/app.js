@@ -224,7 +224,7 @@
                   <td>${linkHtml}</td>
                   <td>
                     <div class="index-actions">
-                      ${dlUrl ? `<a href="${viewerUrl}" class="btn-secondary btn-sm" title="Built-in Reader">Reader</a>` : ''}
+                      ${isPub ? `<a href="${directOpenUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm" title="Open PDF in New Tab">Reader</a>` : ''}
                     </div>
                   </td>
                 </tr>
@@ -254,7 +254,7 @@
               const isSaved = bookmarkSet.has(it.id);
               const viewerUrl = `${prefix}viewer.html?id=${encodeURIComponent(it.id)}`;
               const dlUrl = it.file ? resolveAssetUrl(it.file) : '';
-              const openInNewTab = sec.id === 'practice-sets' && dlUrl;
+              const openInNewTab = !!dlUrl;
               const primaryHref = openInNewTab ? dlUrl : viewerUrl;
               const primaryAttrs = openInNewTab ? ' target="_blank" rel="noopener"' : '';
               return `
