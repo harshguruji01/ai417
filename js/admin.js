@@ -6,9 +6,59 @@
   const THEME_KEY = 'ai417_theme';
 
   let catalog = null;
-  let activeMode = 'site'; // 'site' | 'section' | 'item'
+  let activeMode = 'all'; // 'all' | 'site' | 'section' | 'item'
   let activeSectionId = null;
   let activeItemId = null;
+  let adminSearchQuery = '';
+  let adminStatusFilter = 'all';
+  let isDirty = false;
+
+  function setDirty(dirty) {
+    isDirty = !!dirty;
+    const badge = document.getElementById('admin-sync-badge');
+    if (!badge) return;
+    if (isDirty) {
+      badge.className = 'sync-badge dirty';
+      badge.textContent = '● Unsaved Changes';
+    } else {
+      badge.className = 'sync-badge clean';
+      badge.textContent = '● Live Synced';
+    }
+  }
+
+  async function uploadPdfToSupabase(file, statusEl) {
+    const sb = window.AI417Sync.getSupabase();
+    if (!sb) {
+      if (statusEl) statusEl.textContent = 'Supabase client unavailable.';
+      return null;
+    }
+    if (statusEl) statusEl.textContent = `Uploading ${file.name}...`;
+    try {
+      const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]+/g, '-')}`;
+      const { error } = await sb.storage.from('ai417-docs').upload(cleanName, file, { upsert: true });
+      if (error) throw error;
+      const { data } = sb.storage.from('ai417-docs').getPublicUrl(cleanName);
+      if (data && data.publicUrl) {
+        if (statusEl) statusEl.textContent = `Uploaded ✓ ${file.name}`;
+        return data.publicUrl;
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = 'Upload failed: ' + err.message;
+    }
+    return null;
+  }
+
+  function resolveAdminAssetUrl(file) {
+    if (!file) return '';
+    if (/^https?:\/\//i.test(file)) return file;
+    return '../' + file.replace(/^\.?\//, '');
+  }
+
+  function statusBadgeHtml(status) {
+    if (status === 'published') return '<span class="status-badge status-published">Published</span>';
+    if (status === 'hidden') return '<span class="status-badge" style="background:rgba(239,68,68,0.14);color:#FCA5A5;">Hidden</span>';
+    return '<span class="status-badge status-coming">Coming Soon</span>';
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -95,13 +145,22 @@
     if (!tabsEl || !catalog) return;
 
     const tabs = [
-      `<button type="button" class="admin-tab-btn ${activeMode === 'site' ? 'active' : ''}" data-tab-site="1">⚙️ Site &amp; Hero</button>`,
+      `<button type="button" class="admin-nav-btn ${activeMode === 'all' ? 'active' : ''}" data-tab-all="1"><span>📚 All PDFs</span><span class="admin-count-pill">${(catalog.sections || []).reduce((acc, s) => acc + (s.items || []).length, 0)}</span></button>`,
+      `<button type="button" class="admin-nav-btn ${activeMode === 'site' ? 'active' : ''}" data-tab-site="1"><span>⚙️ Site &amp; Hero</span></button>`,
       ...(catalog.sections || []).map((sec) => {
         const isAct = (activeMode === 'section' || activeMode === 'item') && activeSectionId === sec.id;
-        return `<button type="button" class="admin-tab-btn ${isAct ? 'active' : ''}" data-tab-sec="${escapeHtml(sec.id)}">${escapeHtml(sec.shortTitle || sec.title)} (${(sec.items || []).length})</button>`;
+        return `<button type="button" class="admin-nav-btn ${isAct ? 'active' : ''}" data-tab-sec="${escapeHtml(sec.id)}"><span>${escapeHtml(sec.shortTitle || sec.title)}</span><span class="admin-count-pill">${(sec.items || []).length}</span></button>`;
       })
     ];
     tabsEl.innerHTML = tabs.join('');
+
+    tabsEl.querySelector('[data-tab-all]')?.addEventListener('click', () => {
+      activeMode = 'all';
+      activeSectionId = null;
+      activeItemId = null;
+      renderTree();
+      renderEditor();
+    });
 
     tabsEl.querySelector('[data-tab-site]')?.addEventListener('click', () => {
       activeMode = 'site';
@@ -125,6 +184,115 @@
   function renderEditor() {
     const pane = document.getElementById('admin-editor-pane');
     if (!pane || !catalog) return;
+
+    if (activeMode === 'all') {
+      const q = adminSearchQuery.trim().toLowerCase();
+      const rows = [];
+      (catalog.sections || []).forEach((sec) => {
+        (sec.items || []).forEach((it, idx) => {
+          if (adminStatusFilter !== 'all' && it.status !== adminStatusFilter) return;
+          if (q) {
+            const hay = `${sec.title} ${sec.shortTitle} ${it.title} ${it.chapter} ${it.description} ${it.file || ''}`.toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          const pdfHref = resolveAdminAssetUrl(it.file);
+          rows.push(`
+            <tr>
+              <td class="index-sno">#${escapeHtml(it.sno)}</td>
+              <td class="index-chapter">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="sno-badge" style="font-size:0.7rem;">${escapeHtml(sec.shortTitle || sec.title)}</span>
+                  ${it.file ? '<span class="pdf-pill">PDF</span>' : ''}
+                </div>
+                <div style="margin-top:4px;">${escapeHtml(it.title || it.chapter || '')}</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:400;">${escapeHtml(it.chapter || '')}</div>
+              </td>
+              <td>${statusBadgeHtml(it.status)}</td>
+              <td>
+                <div class="index-actions">
+                  ${pdfHref ? `<a href="${pdfHref}" target="_blank" rel="noopener" class="btn-secondary btn-sm" title="Open PDF">Open ↗</a>` : ''}
+                  <button type="button" class="btn-secondary btn-sm" data-all-toggle="${escapeHtml(sec.id)}:${idx}">${it.status === 'published' ? 'Hide' : 'Publish'}</button>
+                  <button type="button" class="btn-primary btn-sm" data-all-edit="${escapeHtml(sec.id)}:${escapeHtml(it.id)}">Edit →</button>
+                </div>
+              </td>
+            </tr>
+          `);
+        });
+      });
+
+      pane.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">All Portal Resources (${rows.length})</h2>
+            <p style="margin:2px 0 0;color:var(--text-secondary);font-size:0.84rem;">Search any PDF, toggle live status, or click Quick Publish PDF above.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 320px;justify-content:flex-end;">
+            <input id="admin-global-search" class="field-input" style="max-width:260px;padding:9px 12px;" type="search" placeholder="Search PDFs or chapters..." value="${escapeHtml(adminSearchQuery)}">
+            <select id="admin-status-filter" class="field-select" style="width:auto;padding:9px 12px;">
+              <option value="all" ${adminStatusFilter === 'all' ? 'selected' : ''}>All Status</option>
+              <option value="published" ${adminStatusFilter === 'published' ? 'selected' : ''}>Published</option>
+              <option value="coming_soon" ${adminStatusFilter === 'coming_soon' ? 'selected' : ''}>Coming Soon</option>
+              <option value="hidden" ${adminStatusFilter === 'hidden' ? 'selected' : ''}>Hidden</option>
+            </select>
+          </div>
+        </div>
+        <div class="index-table-wrap">
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Section &amp; Resource</th>
+                <th>Status</th>
+                <th style="text-align:right;">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody>${rows.join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text-secondary);padding:24px;">No matching resources found.</td></tr>'}</tbody>
+          </table>
+        </div>
+      `;
+
+      const searchEl = document.getElementById('admin-global-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', (e) => {
+          adminSearchQuery = e.target.value || '';
+          renderEditor();
+          const nextSearch = document.getElementById('admin-global-search');
+          if (nextSearch) {
+            nextSearch.focus();
+            nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length);
+          }
+        });
+      }
+      document.getElementById('admin-status-filter')?.addEventListener('change', (e) => {
+        adminStatusFilter = e.target.value;
+        renderEditor();
+      });
+      pane.querySelectorAll('[data-all-edit]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const [sId, iId] = b.dataset.allEdit.split(':');
+          activeMode = 'item';
+          activeSectionId = sId;
+          activeItemId = iId;
+          renderTree();
+          renderEditor();
+        });
+      });
+      pane.querySelectorAll('[data-all-toggle]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const [sId, idxStr] = b.dataset.allToggle.split(':');
+          const secObj = (catalog.sections || []).find((x) => x.id === sId);
+          const item = secObj && secObj.items && secObj.items[parseInt(idxStr, 10)];
+          if (item) {
+            item.status = item.status === 'published' ? 'hidden' : 'published';
+            setDirty(true);
+            renderTree();
+            renderEditor();
+            publishCatalog();
+          }
+        });
+      });
+      return;
+    }
 
     if (activeMode === 'site') {
       const s = catalog.site || {};
@@ -217,12 +385,19 @@
             <tr>
               <td class="index-sno">#${escapeHtml(it.sno)}</td>
               <td class="index-chapter">
-                <div>${escapeHtml(it.chapter || '')}</div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${it.file ? '<span class="pdf-pill">PDF</span>' : ''}
+                  <span>${escapeHtml(it.chapter || '')}</span>
+                </div>
                 <div style="font-size:0.8rem;color:var(--text-secondary);font-weight:400;">${escapeHtml(it.title || '')}</div>
               </td>
               <td>${stBadge}</td>
               <td>
                 <div class="index-actions">
+                  ${it.file ? `<a href="${resolveAdminAssetUrl(it.file)}" target="_blank" rel="noopener" class="btn-secondary btn-sm" title="Open PDF">Open ↗</a>` : ''}
+                  <button type="button" class="btn-secondary btn-sm" data-row-toggle="${idx}">${it.status === 'published' ? 'Hide' : 'Publish'}</button>
+                  <button type="button" class="btn-secondary btn-sm" data-row-up="${idx}" title="Move Up">↑</button>
+                  <button type="button" class="btn-secondary btn-sm" data-row-down="${idx}" title="Move Down">↓</button>
                   <button type="button" class="btn-primary btn-sm" data-row-edit="${escapeHtml(it.id)}">Edit →</button>
                 </div>
               </td>
@@ -458,25 +633,13 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const statusEl = document.getElementById('ed-upload-status');
-      const sb = window.AI417Sync.getSupabase();
-      if (!sb) {
-        if (statusEl) statusEl.textContent = 'Supabase client unavailable.';
-        return;
-      }
-      if (statusEl) statusEl.textContent = `Uploading ${file.name}...`;
-      try {
-        const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]+/g, '-')}`;
-        const { error } = await sb.storage.from('ai417-docs').upload(cleanName, file, { upsert: true });
-        if (error) throw error;
-        const { data } = sb.storage.from('ai417-docs').getPublicUrl(cleanName);
-        if (data && data.publicUrl) {
-          document.getElementById('ed-it-file').value = data.publicUrl;
-          document.getElementById('ed-it-status').value = 'published';
-          document.getElementById('ed-it-type').value = 'pdf';
-          if (statusEl) statusEl.textContent = 'Uploaded ✓ Click Save Page & Publish Live.';
-        }
-      } catch (err) {
-        if (statusEl) statusEl.textContent = 'Upload failed: ' + err.message;
+      const publicUrl = await uploadPdfToSupabase(file, statusEl);
+      if (publicUrl) {
+        document.getElementById('ed-it-file').value = publicUrl;
+        document.getElementById('ed-it-status').value = 'published';
+        document.getElementById('ed-it-type').value = 'pdf';
+        setDirty(true);
+        if (statusEl) statusEl.textContent = 'Uploaded ✓ Click Save Page & Publish Live.';
       }
       e.target.value = '';
     });
@@ -556,14 +719,17 @@
           p_payload: catalog
         });
         if (error) throw error;
+        setDirty(false);
         showBanner('admin-status-banner', 'ok', 'Published live to Supabase + all connected user pages!');
         return;
       } catch (err) {
         console.warn('Supabase RPC notice:', err);
+        setDirty(false);
         showBanner('admin-status-banner', 'ok', 'Saved locally & synced to open tabs (Supabase RPC fallback).');
         return;
       }
     }
+    setDirty(false);
     showBanner('admin-status-banner', 'ok', 'Saved & synced to user pages!');
   }
 
@@ -611,6 +777,109 @@
     });
 
     document.getElementById('btn-save-publish')?.addEventListener('click', publishCatalog);
+
+    // Quick Publish Modal Wiring
+    const qpModal = document.getElementById('quick-publish-modal');
+    const qpDropzone = document.getElementById('qp-dropzone');
+    const qpFileInput = document.getElementById('qp-file-input');
+    const qpStatusEl = document.getElementById('qp-upload-status');
+
+    function openQuickPublishModal() {
+      if (!catalog || !qpModal) return;
+      const secSel = document.getElementById('qp-section');
+      if (secSel) {
+        secSel.innerHTML = (catalog.sections || [])
+          .map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === activeSectionId ? 'selected' : ''}>${escapeHtml(s.title)}</option>`)
+          .join('');
+      }
+      if (qpStatusEl) qpStatusEl.textContent = '';
+      ['qp-chapter', 'qp-title', 'qp-file-url', 'qp-desc'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      qpModal.classList.add('open');
+    }
+
+    function closeQuickPublishModal() {
+      qpModal?.classList.remove('open');
+    }
+
+    async function handleQuickPdfFile(file) {
+      if (!file) return;
+      const baseTitle = file.name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').trim();
+      const titleInput = document.getElementById('qp-title');
+      const chapterInput = document.getElementById('qp-chapter');
+      if (titleInput && !titleInput.value.trim()) titleInput.value = baseTitle;
+      if (chapterInput && !chapterInput.value.trim()) chapterInput.value = baseTitle;
+      const url = await uploadPdfToSupabase(file, qpStatusEl);
+      if (url) {
+        const urlInput = document.getElementById('qp-file-url');
+        if (urlInput) urlInput.value = url;
+      }
+    }
+
+    document.getElementById('btn-quick-publish')?.addEventListener('click', openQuickPublishModal);
+    document.getElementById('qp-close-btn')?.addEventListener('click', closeQuickPublishModal);
+    document.getElementById('qp-cancel-btn')?.addEventListener('click', closeQuickPublishModal);
+    qpModal?.addEventListener('click', (e) => {
+      if (e.target === qpModal) closeQuickPublishModal();
+    });
+
+    if (qpDropzone && qpFileInput) {
+      qpDropzone.addEventListener('click', () => qpFileInput.click());
+      qpDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        qpDropzone.classList.add('dragover');
+      });
+      qpDropzone.addEventListener('dragleave', () => qpDropzone.classList.remove('dragover'));
+      qpDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        qpDropzone.classList.remove('dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleQuickPdfFile(file);
+      });
+      qpFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleQuickPdfFile(file);
+        e.target.value = '';
+      });
+    }
+
+    document.getElementById('qp-submit-btn')?.addEventListener('click', async () => {
+      if (!catalog) return;
+      const secId = document.getElementById('qp-section')?.value;
+      const secObj = (catalog.sections || []).find((s) => s.id === secId) || catalog.sections[0];
+      if (!secObj) return;
+      const title = (document.getElementById('qp-title')?.value || '').trim();
+      const chapter = (document.getElementById('qp-chapter')?.value || '').trim() || title;
+      const fileUrl = (document.getElementById('qp-file-url')?.value || '').trim();
+      const desc = (document.getElementById('qp-desc')?.value || '').trim() || 'Published via AI 417 Publish Studio.';
+      const status = document.getElementById('qp-status')?.value || 'published';
+      if (!title || !fileUrl) {
+        if (qpStatusEl) qpStatusEl.textContent = 'Please provide a PDF file/URL and Title.';
+        return;
+      }
+      secObj.items = secObj.items || [];
+      const nextSno = secObj.items.length + 1;
+      secObj.items.push({
+        id: `${secObj.id}-${Date.now().toString(36)}`,
+        sno: nextSno,
+        chapter,
+        title,
+        description: desc,
+        file: fileUrl,
+        fileType: 'pdf',
+        status,
+        customHtml: ''
+      });
+      closeQuickPublishModal();
+      activeMode = 'section';
+      activeSectionId = secObj.id;
+      activeItemId = null;
+      renderTree();
+      renderEditor();
+      await publishCatalog();
+    });
 
     document.getElementById('btn-add-section')?.addEventListener('click', () => {
       if (!catalog) return;

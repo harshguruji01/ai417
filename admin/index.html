@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Control Center — AI (417) Official Portal</title>
+  <title>Admin Publish Studio — AI (417) Official Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
@@ -61,12 +61,6 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
-    .admin-shell {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 20px;
-      padding: 26px 0 60px;
-    }
     .admin-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -94,34 +88,10 @@
       border: 1px solid rgba(239, 68, 68, 0.4);
       color: #FCA5A5;
     }
-    .admin-item-btn {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .admin-item-btn:hover { background: var(--bg-glass); color: var(--text-main); }
-    .admin-item-btn.active {
-      background: rgba(119, 91, 255, 0.18);
-      border-color: var(--border-accent);
-      color: var(--text-main);
-    }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 960px) {
-      .admin-shell { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
       .two-col { grid-template-columns: 1fr; }
+      .admin-panel { padding: 16px; }
     }
   </style>
 </head>
@@ -133,14 +103,14 @@
       <a href="../" class="brand">
         <div class="brand-logo">AI</div>
         <div>
-          AI 417 Admin
+          AI 417 Studio
           <span class="brand-sub">ai417.webguruji.online/admin/</span>
         </div>
       </a>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☀️</button>
-        <a href="../" target="_blank" class="btn-secondary">View User Portal ↗</a>
-        <button id="admin-logout-btn" class="btn-secondary" type="button" style="display:none;">Sign Out</button>
+        <a href="../" target="_blank" rel="noopener" class="btn-secondary btn-sm">User Portal ↗</a>
+        <button id="admin-logout-btn" class="btn-secondary btn-sm" type="button" style="display:none;">Sign Out</button>
       </div>
     </div>
   </header>
@@ -150,9 +120,9 @@
     <section id="admin-login-view" class="admin-login-wrap">
       <div class="admin-login-card">
         <div class="hero-badge" style="margin-bottom:12px;">SECURE ADMIN GATE</div>
-        <h1 style="margin:0 0 6px;font-size:1.55rem;">Admin Sign In</h1>
+        <h1 style="margin:0 0 6px;font-size:1.55rem;">Admin Publish Studio</h1>
         <p style="margin:0 0 22px;color:var(--text-secondary);font-size:0.9rem;">
-          Sign in with your administrator credentials to manage pages, chapters, notes, and live announcements.
+          Sign in to upload PDFs, manage chapters, and publish live updates to all students.
         </p>
 
         <div id="login-alert" class="toast-banner"></div>
@@ -169,25 +139,29 @@
               <button id="toggle-pw-btn" class="pw-toggle" type="button">Show</button>
             </div>
           </div>
-          <button type="submit" class="btn-primary" style="width:100%;margin-top:6px;">Unlock Admin Control →</button>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:6px;">Unlock Publish Studio →</button>
         </form>
       </div>
     </section>
 
     <!-- Admin Dashboard -->
     <section id="admin-dashboard-view" style="display:none;">
-      <div class="toolbar" style="margin-top:24px;margin-bottom:14px;">
-        <div>
-          <h1 style="margin:0;font-size:1.45rem;">Admin Control Center</h1>
-          <p style="margin:2px 0 0;color:var(--text-secondary);font-size:0.86rem;">
-            Edit any chapter or page — changes sync live automatically.
-          </p>
+      <div class="publish-bar">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h1 style="margin:0;font-size:1.28rem;">Publish Studio</h1>
+            <p style="margin:2px 0 0;color:var(--text-secondary);font-size:0.82rem;">
+              Manage &amp; publish PDFs across all chapters in real time.
+            </p>
+          </div>
+          <span id="admin-sync-badge" class="sync-badge clean">● Live Synced</span>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <button id="btn-save-publish" type="button" class="btn-primary">💾 Save &amp; Publish Live</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button id="btn-quick-publish" type="button" class="btn-primary btn-sm">⚡ Quick Publish PDF</button>
+          <button id="btn-save-publish" type="button" class="btn-secondary btn-sm">💾 Save &amp; Publish</button>
           <details style="position:relative;">
-            <summary class="btn-secondary" style="list-style:none;">More ▾</summary>
-            <div class="admin-panel" style="position:absolute;right:0;top:46px;min-width:190px;padding:10px;z-index:50;display:flex;flex-direction:column;gap:6px;">
+            <summary class="btn-secondary btn-sm" style="list-style:none;cursor:pointer;">More ▾</summary>
+            <div class="admin-panel" style="position:absolute;right:0;top:44px;min-width:195px;padding:10px;z-index:60;display:flex;flex-direction:column;gap:6px;">
               <button id="btn-add-section" type="button" class="btn-secondary btn-sm" style="justify-content:flex-start;">+ Add Section</button>
               <button id="btn-export-json" type="button" class="btn-secondary btn-sm" style="justify-content:flex-start;">⬇ Export JSON</button>
               <label class="btn-secondary btn-sm" style="cursor:pointer;justify-content:flex-start;">
@@ -202,13 +176,92 @@
 
       <div id="admin-status-banner" class="toast-banner"></div>
 
-      <div id="admin-tabs" class="admin-tabs"></div>
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Sections</div>
+          <div id="adm-stat-sections" class="admin-stat-val">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Published PDFs</div>
+          <div id="adm-stat-pub" class="admin-stat-val" style="color:var(--accent-green);">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Coming Soon</div>
+          <div id="adm-stat-soon" class="admin-stat-val" style="color:var(--accent-amber);">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Hidden</div>
+          <div id="adm-stat-hidden" class="admin-stat-val" style="color:var(--text-muted);">0</div>
+        </div>
+      </div>
 
-      <div class="admin-panel" id="admin-editor-pane" style="margin-bottom:50px;">
-        <p style="margin:0;color:var(--text-secondary);">Loading editor...</p>
+      <div class="admin-layout">
+        <aside id="admin-tabs" class="admin-sidebar" aria-label="Admin Navigation"></aside>
+        <div class="admin-panel" id="admin-editor-pane">
+          <p style="margin:0;color:var(--text-secondary);">Loading editor...</p>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- Quick Publish PDF Modal -->
+  <div id="quick-publish-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qp-modal-title">
+    <div class="admin-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h2 id="qp-modal-title" style="margin:0;font-size:1.2rem;">⚡ Quick Publish New PDF</h2>
+        <button id="qp-close-btn" type="button" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="qp-dropzone" class="dropzone" tabindex="0">
+        <div style="font-size:1.6rem;margin-bottom:4px;">📄</div>
+        <div style="font-weight:700;font-size:0.94rem;">Click or Drag &amp; Drop PDF here</div>
+        <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:3px;">Uploads directly to Supabase Cloud &amp; auto-fills details</div>
+        <input id="qp-file-input" type="file" accept=".pdf,application/pdf" style="display:none;">
+      </div>
+      <div id="qp-upload-status" style="font-size:0.82rem;color:var(--accent-blue);margin:8px 0 12px;min-height:18px;"></div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label" for="qp-section">Target Section</label>
+          <select id="qp-section" class="field-select"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="qp-status">Publish Status</label>
+          <select id="qp-status" class="field-select">
+            <option value="published" selected>Published (Live Immediately)</option>
+            <option value="coming_soon">Coming Soon</option>
+            <option value="hidden">Hidden (Draft)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label" for="qp-chapter">Chapter / Unit Name</label>
+          <input id="qp-chapter" class="field-input" placeholder="e.g. Natural Language Processing">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="qp-title">PDF Display Title</label>
+          <input id="qp-title" class="field-input" placeholder="e.g. NLP Complete Notes (2026-27)">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="qp-file-url">PDF Path or Cloud URL</label>
+        <input id="qp-file-url" class="field-input" placeholder="docs/example.pdf or https://...">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="qp-desc">Short Description</label>
+        <input id="qp-desc" class="field-input" placeholder="Brief summary shown on cards &amp; search">
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:8px;">
+        <button id="qp-cancel-btn" type="button" class="btn-secondary btn-sm">Cancel</button>
+        <button id="qp-submit-btn" type="button" class="btn-primary btn-sm">🚀 Add &amp; Publish Live</button>
+      </div>
+    </div>
+  </div>
 
   <script src="../js/supabase-sync.js"></script>
   <script src="../js/admin.js"></script>

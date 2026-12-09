@@ -66,10 +66,22 @@
         <h1 id="hero-title" style="margin-bottom:10px;font-size:clamp(1.7rem,3.4vw,2.45rem);">Artificial Intelligence (417) Official Portal</h1>
         <p id="hero-subtitle" style="margin-bottom:22px;">Chapter-wise Notes, MCQs, NCERT Solutions, Blueprint, Project Files &amp; Practice Sets.</p>
 
-        <div class="search-wrap" style="max-width:520px;">
+        <div class="search-wrap" style="max-width:580px;">
           <span class="search-icon">🔍</span>
-          <input id="search-input" class="search-input" type="search" placeholder="Search chapters, notes, NCERT, practice sets..." aria-label="Search resources">
+          <input id="search-input" class="search-input" type="search" placeholder="Search any PDF, chapter, notes, NCERT, practice sets..." aria-label="Search PDFs and resources">
+          <button id="search-clear" class="search-clear-btn" type="button" aria-label="Clear search">Clear</button>
           <span class="kbd-hint">Ctrl+K</span>
+        </div>
+
+        <div class="quick-cats" aria-label="Quick Category Access">
+          <a href="pages/notes.html" class="quick-cat-card"><span class="quick-cat-ico">📘</span><span>Class Notes</span></a>
+          <a href="pages/mcqs.html" class="quick-cat-card"><span class="quick-cat-ico">✅</span><span>MCQs Bank</span></a>
+          <a href="pages/ncert-solutions.html" class="quick-cat-card"><span class="quick-cat-ico">📖</span><span>NCERT</span></a>
+          <a href="pages/practice-sets.html" class="quick-cat-card"><span class="quick-cat-ico">📝</span><span>Practice Sets</span></a>
+          <a href="pages/blueprint.html" class="quick-cat-card"><span class="quick-cat-ico">📐</span><span>Blueprint</span></a>
+          <a href="pages/revision.html" class="quick-cat-card"><span class="quick-cat-ico">⚡</span><span>Revision</span></a>
+          <a href="pages/project.html" class="quick-cat-card"><span class="quick-cat-ico">🤖</span><span>AI Project</span></a>
+          <a href="quiz.html" class="quick-cat-card"><span class="quick-cat-ico">🎯</span><span>Mock Test</span></a>
         </div>
 
         <div id="resume-banner" class="resume-banner" style="margin-top:16px;">
@@ -89,6 +101,8 @@
         <button id="view-cards-btn" type="button" class="view-toggle-btn">Cards</button>
       </div>
     </section>
+
+    <div id="search-results-meta" class="search-results-meta" style="display:none;"></div>
 
     <div id="sections-root">
       <div class="section-block"><p style="margin:0;color:var(--text-secondary);">Loading resources...</p></div>

@@ -70,10 +70,19 @@
     <section class="toolbar">
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
-        <input id="search-input" class="search-input" type="search" placeholder="Filter items in this section..." aria-label="Filter items">
+        <input id="search-input" class="search-input" type="search" placeholder="Search PDFs or chapters..." aria-label="Filter items">
+        <button id="search-clear" class="search-clear-btn" type="button" aria-label="Clear search">Clear</button>
       </div>
-      <a href="../" class="btn-secondary">← Back to All Sections</a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="view-toggle-group" aria-label="View Mode">
+          <button id="view-table-btn" type="button" class="view-toggle-btn active">List</button>
+          <button id="view-cards-btn" type="button" class="view-toggle-btn">Cards</button>
+        </div>
+        <a href="../" class="btn-secondary btn-sm">← All Sections</a>
+      </div>
     </section>
+
+    <div id="search-results-meta" class="search-results-meta" style="display:none;"></div>
 
     <div id="sections-root">
       <div class="section-block"><p style="margin:0;color:var(--text-secondary);">Loading resources...</p></div>

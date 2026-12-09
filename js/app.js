@@ -188,27 +188,28 @@
     const q = searchQuery.trim().toLowerCase();
     const sections = (catalog.sections || []).filter((s) => {
       if (s.visible === false) return false;
-      if (activeFilter !== 'all' && activeFilter !== '__saved__' && s.id !== activeFilter) return false;
+      if (!q && activeFilter !== 'all' && activeFilter !== '__saved__' && s.id !== activeFilter) return false;
       return true;
     });
 
+    let totalMatched = 0;
     const html = sections
       .map((sec) => {
         const items = (sec.items || []).filter((it) => {
           if (it.status === 'hidden') return false;
           if (activeFilter === '__saved__' && !bookmarkSet.has(it.id)) return false;
           if (!q) return true;
-          const hay = `${it.title} ${it.chapter} ${it.description}`.toLowerCase();
+          const hay = `${sec.title} ${sec.shortTitle} ${it.title} ${it.chapter} ${it.description} ${it.file || ''}`.toLowerCase();
           return hay.includes(q);
         });
         if (items.length === 0) return '';
+        totalMatched += items.length;
 
         let bodyContent = '';
         if (viewMode === 'table') {
           const rows = items
             .map((it) => {
               const isPub = it.status === 'published' && (it.file || it.customHtml || (it.subFiles && it.subFiles.length));
-              const isDone = doneSet.has(it.id);
               const isSaved = bookmarkSet.has(it.id);
               const viewerUrl = `${prefix}viewer.html?id=${encodeURIComponent(it.id)}`;
               const dlUrl = it.file ? resolveAssetUrl(it.file) : '';
@@ -220,11 +221,18 @@
               return `
                 <tr>
                   <td class="index-sno">#${escapeHtml(it.sno)}</td>
-                  <td class="index-chapter">${escapeHtml(it.chapter || it.title)}</td>
+                  <td class="index-chapter">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      ${dlUrl ? '<span class="pdf-pill">PDF</span>' : ''}
+                      <span>${escapeHtml(it.chapter || it.title)}</span>
+                    </div>
+                  </td>
                   <td>${linkHtml}</td>
                   <td>
                     <div class="index-actions">
-                      ${isPub ? `<a href="${directOpenUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm" title="Open PDF in New Tab">Reader</a>` : ''}
+                      ${isPub ? `<a href="${directOpenUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm" title="Open PDF in New Tab">Open PDF ↗</a>` : ''}
+                      ${dlUrl ? `<a href="${dlUrl}" download class="btn-secondary btn-sm" title="Download PDF">⬇</a>` : ''}
+                      <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-bm="${escapeHtml(it.id)}" title="Bookmark">${isSaved ? '★' : '☆'}</button>
                     </div>
                   </td>
                 </tr>
@@ -304,9 +312,26 @@
       })
       .join('');
 
+    const metaEl = document.getElementById('search-results-meta');
+    if (metaEl) {
+      if (q) {
+        metaEl.style.display = 'flex';
+        metaEl.innerHTML = `<span>🔍 Found <strong>${totalMatched}</strong> matching resource${totalMatched === 1 ? '' : 's'} for "<em>${escapeHtml(searchQuery.trim())}</em>"</span><button type="button" id="meta-clear-search" class="btn-secondary btn-sm">Clear Search</button>`;
+        document.getElementById('meta-clear-search')?.addEventListener('click', () => {
+          const si = document.getElementById('search-input');
+          if (si) si.value = '';
+          searchQuery = '';
+          document.getElementById('search-clear')?.classList.remove('visible');
+          renderSections(currentCatalog);
+        });
+      } else {
+        metaEl.style.display = 'none';
+      }
+    }
+
     root.innerHTML =
       html ||
-      `<div class="section-block"><p style="margin:0;color:var(--text-secondary);">No matching resources found for "${escapeHtml(searchQuery)}".</p></div>`;
+      `<div class="section-block"><p style="margin:0;color:var(--text-secondary);">No matching PDFs or resources found for "${escapeHtml(searchQuery)}".</p></div>`;
 
     root.querySelectorAll('.done-toggle').forEach((btn) => {
       btn.addEventListener('click', () => toggleDone(btn.dataset.id));
@@ -723,9 +748,23 @@
     }
 
     const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const syncClearBtn = () => {
+      if (searchClear) searchClear.classList.toggle('visible', !!(searchInput && searchInput.value.trim()));
+    };
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        syncClearBtn();
+        searchInput.focus();
+        if (currentCatalog) renderSections(currentCatalog);
+      });
+    }
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value || '';
+        syncClearBtn();
         if (currentCatalog) renderSections(currentCatalog);
       });
       document.addEventListener('keydown', (e) => {
@@ -735,6 +774,7 @@
         } else if (e.key === 'Escape' && document.activeElement === searchInput) {
           searchInput.value = '';
           searchQuery = '';
+          syncClearBtn();
           searchInput.blur();
           if (currentCatalog) renderSections(currentCatalog);
         }
